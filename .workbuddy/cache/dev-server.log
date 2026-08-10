@@ -1,0 +1,582 @@
+
+> personal-site@0.1.0 dev
+> next dev
+
+  ▲ Next.js 14.2.15
+  - Local:        http://localhost:3000
+  - Environments: .env.local, .env
+
+ ✓ Starting...
+ ✓ Ready in 2.6s
+ ○ Compiling / ...
+ ✓ Compiled / in 2.2s (642 modules)
+ GET / 200 in 2406ms
+ GET / 200 in 71ms
+ ✓ Compiled /api/v1/admin/reviews/[id] in 500ms (503 modules)
+ PUT /api/v1/admin/reviews/bypass-id 401 in 1403ms
+ ✓ Compiled /api/auth/[...nextauth] in 74ms (505 modules)
+ GET /api/auth/csrf 200 in 431ms
+ POST /api/auth/callback/credentials 302 in 85ms
+ ✓ Compiled /src/middleware in 403ms (235 modules)
+ ✓ Compiled /admin/reviews in 380ms (838 modules)
+ GET /admin/reviews 200 in 474ms
+ ✓ Compiled /api/v1/admin/reviews in 83ms (520 modules)
+ GET /api/v1/admin/reviews 200 in 122ms
+ PUT /api/v1/admin/reviews/cmsgzwk99000m4zfeierdya8y 200 in 40ms
+ GET /api/v1/admin/reviews/cmsgzwk99000m4zfeierdya8y 200 in 10ms
+ PUT /api/v1/admin/reviews/cmsgzwk99000m4zfeierdya8y 200 in 18ms
+ GET /api/v1/admin/reviews/cmsgzwk99000m4zfeierdya8y 200 in 9ms
+ GET /api/v1/admin/reviews 200 in 11ms
+ POST /api/v1/admin/reviews 200 in 17ms
+ GET /api/v1/admin/reviews 200 in 10ms
+ PUT /api/v1/admin/reviews/cmsib5mr60002648a6tytr37q 200 in 18ms
+ GET /api/v1/admin/reviews/cmsib5mr60002648a6tytr37q 200 in 10ms
+ DELETE /api/v1/admin/reviews/cmsib5mr60002648a6tytr37q 200 in 18ms
+ DELETE /api/v1/admin/reviews/cmsib5mr60002648a6tytr37q 404 in 11ms
+ GET /api/v1/admin/reviews 200 in 9ms
+ GET / 200 in 101ms
+ GET / 200 in 34ms
+ PUT /api/v1/admin/reviews/cmsgzwk99000m4zfeierdya8y 200 in 26ms
+ PUT /api/v1/admin/reviews/bypass-id 401 in 28ms
+ GET /api/auth/csrf 200 in 26ms
+ POST /api/auth/callback/credentials 302 in 63ms
+ GET /admin/reviews 200 in 73ms
+ GET /api/v1/admin/reviews 200 in 10ms
+ PUT /api/v1/admin/reviews/cmsgzwk99000m4zfeierdya8y 200 in 19ms
+ GET /api/v1/admin/reviews/cmsgzwk99000m4zfeierdya8y 200 in 11ms
+ PUT /api/v1/admin/reviews/cmsgzwk99000m4zfeierdya8y 200 in 19ms
+ GET /api/v1/admin/reviews/cmsgzwk99000m4zfeierdya8y 200 in 9ms
+ GET /api/v1/admin/reviews 200 in 10ms
+ POST /api/v1/admin/reviews 200 in 16ms
+ GET /api/v1/admin/reviews 200 in 10ms
+ PUT /api/v1/admin/reviews/cmsib6dpw0009648az6mzfn4g 200 in 17ms
+ GET /api/v1/admin/reviews/cmsib6dpw0009648az6mzfn4g 200 in 10ms
+ DELETE /api/v1/admin/reviews/cmsib6dpw0009648az6mzfn4g 200 in 34ms
+ DELETE /api/v1/admin/reviews/cmsib6dpw0009648az6mzfn4g 404 in 9ms
+ GET /api/v1/admin/reviews 200 in 11ms
+ GET / 200 in 36ms
+ PUT /api/v1/admin/reviews/cmsgzwk99000m4zfeierdya8y 200 in 16ms
+ ✓ Compiled /admin/login in 258ms (621 modules)
+ GET /admin/login?callbackUrl=http%3A%2F%2Flocalhost%3A3000%2Fadmin%2Freviews 200 in 364ms
+ ✓ Compiled /admin/reviews in 214ms (503 modules)
+ GET /admin/reviews 200 in 828ms
+ ✓ Compiled /admin/profile in 225ms (819 modules)
+ ✓ Compiled /_not-found in 145ms (822 modules)
+ GET /admin/comments 404 in 60ms
+ GET /admin/reviews 200 in 75ms
+ GET /admin/comments 404 in 32ms
+ GET /admin/reviews 200 in 45ms
+ GET /admin/audit 404 in 62ms
+ GET /admin/reviews 200 in 59ms
+ ✓ Compiled in 423ms (833 modules)
+ GET /admin/reviews?_rsc=qtffj 200 in 57ms
+ ✓ Compiled in 114ms (324 modules)
+ GET /admin/reviews?_rsc=qtffj 200 in 27ms
+ ✓ Compiled in 260ms (1054 modules)
+ GET /admin/reviews?_rsc=qtffj 200 in 255ms
+ GET /admin/reviews?_rsc=qtffj 200 in 24ms
+ GET /admin/reviews?_rsc=qtffj 200 in 19ms
+ ✓ Compiled in 129ms (324 modules)
+ GET /admin/reviews?_rsc=qtffj 200 in 34ms
+ ✓ Compiled in 260ms (1054 modules)
+ GET /admin/reviews?_rsc=qtffj 200 in 234ms
+ GET /admin/reviews?_rsc=qtffj 200 in 31ms
+ GET /admin/reviews?_rsc=qtffj 200 in 23ms
+ ✓ Compiled in 108ms (324 modules)
+ GET /admin/reviews?_rsc=qtffj 200 in 25ms
+ ✓ Compiled in 111ms (324 modules)
+ GET /admin/reviews?_rsc=qtffj 200 in 28ms
+ ✓ Compiled in 133ms (324 modules)
+ GET /admin/reviews?_rsc=qtffj 200 in 45ms
+ ✓ Compiled in 304ms (1054 modules)
+ GET /admin/reviews?_rsc=qtffj 200 in 313ms
+ GET /admin/reviews?_rsc=qtffj 200 in 15ms
+ GET /admin/reviews?_rsc=qtffj 200 in 14ms
+ ✓ Compiled in 369ms (833 modules)
+ GET /admin/reviews?_rsc=qtffj 200 in 32ms
+ ✓ Compiled in 125ms (324 modules)
+ GET /admin/reviews?_rsc=qtffj 200 in 20ms
+ GET / 200 in 118ms
+ ✓ Compiled /admin/articles in 464ms (826 modules)
+ ✓ Compiled /admin in 205ms (830 modules)
+ ✓ Compiled /api/v1/admin/comments/[id] in 133ms (535 modules)
+ PUT /api/v1/admin/comments/bypass-id 401 in 1007ms
+ ✓ Compiled /api/v1/admin/messages/[id] in 136ms (537 modules)
+ PUT /api/v1/admin/messages/bypass-id 401 in 513ms
+ ✓ Compiled /api/auth/[...nextauth] in 115ms (539 modules)
+ GET /api/auth/csrf 200 in 166ms
+ POST /api/auth/callback/credentials 302 in 96ms
+ GET /admin?_rsc=8s8og 200 in 128ms
+ ✓ Compiled /admin/comments in 227ms (859 modules)
+ GET /admin/comments 200 in 332ms
+ ✓ Compiled /admin/messages in 226ms (866 modules)
+ GET /admin/messages 200 in 314ms
+ ✓ Compiled /admin/works in 160ms (551 modules)
+ ✓ Compiled in 161ms (319 modules)
+ GET /api/v1/admin/comments 200 in 458ms
+ ✓ Compiled /api/v1/admin/messages in 142ms (558 modules)
+ GET /api/v1/admin/messages 200 in 308ms
+ ✓ Compiled /api/v1/articles in 140ms (560 modules)
+ GET /api/v1/articles 200 in 171ms
+ ✓ Compiled /api/v1/contact in 134ms (562 modules)
+ POST /api/v1/contact 200 in 167ms
+ GET /api/v1/admin/messages 200 in 16ms
+ PUT /api/v1/admin/messages/cmsibszkb000e648aavxgn7ud 200 in 36ms
+ GET /api/v1/admin/messages?read=true 200 in 12ms
+ GET /api/v1/admin/messages?read=false 200 in 13ms
+ DELETE /api/v1/admin/messages/cmsibszkb000e648aavxgn7ud 200 in 21ms
+ DELETE /api/v1/admin/messages/cmsibszkb000e648aavxgn7ud 404 in 12ms
+ GET /api/v1/admin/messages 200 in 13ms
+ ✓ Compiled /admin/skills in 257ms (888 modules)
+ PUT /api/v1/admin/comments/bypass-id 401 in 37ms
+ PUT /api/v1/admin/messages/bypass-id 401 in 34ms
+ GET /api/auth/csrf 200 in 35ms
+ POST /api/auth/callback/credentials 302 in 75ms
+ GET /admin/comments 200 in 75ms
+ GET /admin/messages 200 in 77ms
+ GET /api/v1/admin/comments 200 in 18ms
+ GET /api/v1/admin/messages 200 in 17ms
+ GET /api/v1/articles 200 in 14ms
+ ✓ Compiled /api/v1/comments in 234ms (565 modules)
+ POST /api/v1/comments 200 in 277ms
+ GET /api/v1/admin/comments 200 in 21ms
+ GET /api/v1/admin/comments 200 in 12ms
+ PUT /api/v1/admin/comments/cmsibthbw000i648apheqjbm7 200 in 41ms
+ ✓ Compiled /articles/[id] in 337ms (893 modules)
+ GET /articles/cmsgzwk9t000p4zfeynxu3ro3 200 in 721ms
+ PUT /api/v1/admin/comments/cmsibthbw000i648apheqjbm7 200 in 43ms
+ GET /api/v1/admin/comments?status=spam 200 in 13ms
+ GET /api/v1/admin/comments?status=approved 200 in 12ms
+ DELETE /api/v1/admin/comments/cmsibthbw000i648apheqjbm7 200 in 18ms
+ DELETE /api/v1/admin/comments/cmsibthbw000i648apheqjbm7 404 in 12ms
+ GET /api/v1/admin/comments 200 in 11ms
+ POST /api/v1/contact 200 in 15ms
+ GET /api/v1/admin/messages 200 in 12ms
+ PUT /api/v1/admin/messages/cmsibti27000m648ah3n9rz8o 200 in 41ms
+ GET /api/v1/admin/messages?read=true 200 in 12ms
+ GET /api/v1/admin/messages?read=false 200 in 12ms
+ DELETE /api/v1/admin/messages/cmsibti27000m648ah3n9rz8o 200 in 19ms
+ DELETE /api/v1/admin/messages/cmsibti27000m648ah3n9rz8o 404 in 11ms
+ GET /api/v1/admin/messages 200 in 12ms
+ ✓ Compiled /_not-found in 273ms (881 modules)
+ GET /admin/audit 404 in 60ms
+ GET /admin/messages 200 in 79ms
+ ✓ Compiled /admin/login in 202ms (516 modules)
+ GET /admin/login?callbackUrl=http%3A%2F%2Flocalhost%3A3000%2Fadmin%2Fmessages 200 in 796ms
+ GET /admin/comments?_rsc=1s1cr 200 in 77ms
+ ✓ Compiled /admin/reviews in 176ms (516 modules)
+ GET /admin/reviews?_rsc=svqz2 200 in 34ms
+ ✓ Compiled /admin/articles in 159ms (521 modules)
+ GET /admin/articles?_rsc=rh77r 200 in 39ms
+ ✓ Compiled /admin/profile in 151ms (527 modules)
+ ✓ Compiled /_not-found in 280ms (850 modules)
+ GET /admin/audit 404 in 64ms
+ GET /admin/comments 200 in 61ms
+ GET /admin/audit 404 in 49ms
+ GET /admin/messages 200 in 93ms
+ GET /admin/audit 404 in 57ms
+ GET /admin/messages 200 in 69ms
+ GET /admin/audit 404 in 32ms
+ GET /admin/messages 200 in 32ms
+ GET /admin/audit 404 in 46ms
+ GET /admin/messages 200 in 54ms
+ ✓ Compiled in 811ms (1085 modules)
+ GET /admin/messages?_rsc=178zp 200 in 464ms
+ GET /admin/messages?_rsc=178zp 200 in 37ms
+ ✓ Compiled in 141ms (337 modules)
+ GET /admin/messages?_rsc=178zp 200 in 49ms
+ ✓ Compiled in 170ms (337 modules)
+ ✓ Compiled in 384ms (1071 modules)
+ GET /admin/messages?_rsc=178zp 200 in 550ms
+ GET /admin/messages?_rsc=178zp 200 in 42ms
+ GET /admin/messages?_rsc=178zp 200 in 34ms
+ ✓ Compiled in 435ms (850 modules)
+ GET /admin/messages?_rsc=178zp 200 in 63ms
+ GET / 200 in 75ms
+ ✓ Compiled /api/v1/admin/audit in 201ms (518 modules)
+ GET /api/v1/admin/audit 401 in 765ms
+ ✓ Compiled /api/auth/[...nextauth] in 87ms (520 modules)
+ GET /api/auth/csrf 200 in 150ms
+ POST /api/auth/callback/credentials 302 in 103ms
+ GET /admin/messages?_rsc=178zp 200 in 118ms
+ GET /api/auth/session 200 in 17ms
+ ✓ Compiled /admin/audit in 343ms (850 modules)
+ GET /admin/audit 200 in 473ms
+ GET /api/v1/admin/audit 200 in 15ms
+ GET /api/v1/admin/audit?action=update 200 in 11ms
+ ✓ Compiled /admin/profile in 372ms (524 modules)
+ ✓ Compiled /admin/articles in 191ms (529 modules)
+ ✓ Compiled in 0ms (529 modules)
+ ✓ Compiled in 0ms (529 modules)
+ ✓ Compiled in 0ms (529 modules)
+ GET /admin/profile?_rsc=19gzh 200 in 414ms
+ ✓ Compiled /admin/skills in 192ms (534 modules)
+ GET /admin/skills?_rsc=b79zf 200 in 28ms
+ ✓ Compiled /admin/works in 160ms (539 modules)
+ GET /admin/works?_rsc=gw449 200 in 37ms
+ ✓ Compiled /admin in 140ms (542 modules)
+ GET /admin?_rsc=8s8og 200 in 61ms
+ ✓ Compiled /api/v1/admin/profile in 226ms (559 modules)
+ PUT /api/v1/admin/profile 200 in 768ms
+ GET /admin/profile?_rsc=19gzh 200 in 38ms
+ GET /admin/profile 200 in 96ms
+ GET / 200 in 127ms
+ GET / 200 in 70ms
+ ✓ Compiled /api/v1/admin/works in 258ms (531 modules)
+ GET /api/v1/admin/works 401 in 397ms
+ ✓ Compiled /api/v1/admin/skills in 163ms (534 modules)
+ GET /api/v1/admin/skills 401 in 199ms
+ ✓ Compiled /api/v1/admin/articles in 102ms (536 modules)
+ GET /api/v1/admin/articles 401 in 134ms
+ ✓ Compiled /api/v1/admin/profile in 82ms (538 modules)
+ PUT /api/v1/admin/profile 401 in 127ms
+ ✓ Compiled /api/v1/admin/reviews in 151ms (540 modules)
+ GET /api/v1/admin/reviews 401 in 186ms
+ ✓ Compiled /api/v1/admin/comments in 152ms (542 modules)
+ GET /api/v1/admin/comments 401 in 284ms
+ GET /admin/audit?_rsc=uw690 200 in 306ms
+ ✓ Compiled /api/v1/admin/messages in 114ms (544 modules)
+ GET /api/v1/admin/messages 401 in 265ms
+ GET /admin/audit?_rsc=1iljt 200 in 245ms
+ ✓ Compiled /api/v1/admin/audit in 159ms (546 modules)
+ GET /api/v1/admin/audit 401 in 307ms
+ GET /admin/audit?_rsc=1iljt 200 in 282ms
+ ✓ Compiled /api/v1/admin/works/[id] in 187ms (548 modules)
+ GET /admin/audit?_rsc=1iljt 200 in 345ms
+ DELETE /api/v1/admin/works/FAKEID 401 in 1462ms
+ ✓ Compiled /api/auth/[...nextauth] in 154ms (550 modules)
+ GET /api/auth/csrf 200 in 205ms
+ POST /api/auth/callback/credentials 302 in 91ms
+ GET /admin/audit?_rsc=1iljt 200 in 114ms
+ GET /api/auth/session 200 in 35ms
+ ✓ Compiled /admin in 194ms (553 modules)
+ GET /admin 200 in 300ms
+ GET /admin/audit?_rsc=1iljt 200 in 51ms
+ ✓ Compiled /admin/works in 143ms (558 modules)
+ GET /admin/works 200 in 230ms
+ GET /admin/audit?_rsc=1iljt 200 in 54ms
+ ✓ Compiled /admin/skills in 150ms (563 modules)
+ GET /admin/skills 200 in 228ms
+ GET /admin/audit?_rsc=1iljt 200 in 52ms
+ ✓ Compiled /admin/articles in 157ms (568 modules)
+ GET /admin/articles 200 in 234ms
+ GET /admin/audit?_rsc=1iljt 200 in 53ms
+ GET /admin/profile 200 in 77ms
+ GET /admin/reviews 200 in 53ms
+ ✓ Compiled /admin/comments in 158ms (573 modules)
+ GET /admin/comments 200 in 230ms
+ GET /admin/audit?_rsc=1iljt 200 in 50ms
+ ✓ Compiled /admin/messages in 172ms (578 modules)
+ GET /admin/messages 200 in 251ms
+ GET /admin/audit?_rsc=1iljt 200 in 53ms
+ GET /admin/audit 200 in 59ms
+ GET / 200 in 80ms
+ ✓ Compiled /articles in 482ms (927 modules)
+ GET /articles 200 in 565ms
+ ✓ Compiled /api/v1/articles in 208ms (587 modules)
+ GET /api/v1/articles 200 in 455ms
+ GET /admin/audit?_rsc=1iljt 200 in 477ms
+ ✓ Compiled /articles/[id] in 208ms (592 modules)
+ GET /articles/cmsgzwk9t000p4zfeynxu3ro3 200 in 317ms
+ GET /api/v1/admin/works 200 in 47ms
+ GET /admin/audit?_rsc=1iljt 200 in 75ms
+ GET /api/v1/admin/skills 200 in 40ms
+ GET /api/v1/admin/articles 200 in 16ms
+ GET /api/v1/admin/reviews 200 in 16ms
+ GET /api/v1/admin/profile 405 in 12ms
+ GET / 200 in 55ms
+ ✓ Compiled in 467ms (870 modules)
+ GET /admin?_rsc=8s8og 200 in 69ms
+ ✓ Compiled /api/v1/admin/works in 158ms (529 modules)
+ GET /api/v1/admin/works 401 in 699ms
+ ✓ Compiled /api/v1/admin/skills in 121ms (532 modules)
+ GET /admin?_rsc=1qcri 200 in 304ms
+ GET /api/v1/admin/skills 401 in 326ms
+ ✓ Compiled /api/v1/admin/articles in 177ms (534 modules)
+ GET /api/v1/admin/articles 401 in 359ms
+ GET /admin?_rsc=1qcri 200 in 363ms
+ ✓ Compiled /api/v1/admin/profile in 202ms (536 modules)
+ PUT /api/v1/admin/profile 401 in 387ms
+ GET /admin?_rsc=1qcri 200 in 353ms
+ ✓ Compiled /api/v1/admin/reviews in 185ms (538 modules)
+ GET /api/v1/admin/reviews 401 in 387ms
+ GET /admin?_rsc=1qcri 200 in 378ms
+ ✓ Compiled /api/v1/admin/comments in 214ms (540 modules)
+ GET /api/v1/admin/comments 401 in 399ms
+ GET /admin?_rsc=1qcri 200 in 388ms
+ ✓ Compiled /api/v1/admin/messages in 152ms (542 modules)
+ GET /api/v1/admin/messages 401 in 354ms
+ GET /admin?_rsc=1qcri 200 in 332ms
+ ✓ Compiled /api/v1/admin/audit in 207ms (544 modules)
+ GET /api/v1/admin/audit 401 in 410ms
+ GET /admin?_rsc=1qcri 200 in 378ms
+ ✓ Compiled /api/v1/admin/works/[id] in 158ms (546 modules)
+ ✓ Compiled /articles in 1ms (546 modules)
+ ✓ Compiled in 1ms (553 modules)
+ DELETE /api/v1/admin/works/FAKEID 401 in 820ms
+ GET /admin?_rsc=1qcri 200 in 790ms
+ ✓ Compiled /api/auth/[...nextauth] in 208ms (555 modules)
+ ✓ Compiled in 0ms (555 modules)
+ GET /admin?_rsc=1qcri 200 in 469ms
+ ✓ Compiled in 1ms (555 modules)
+ ✓ Compiled in 1ms (555 modules)
+ GET /api/auth/csrf 200 in 825ms
+ ✓ Compiled in 1ms (555 modules)
+ GET /admin?_rsc=1qcri 200 in 704ms
+ POST /api/auth/callback/credentials 302 in 461ms
+ GET /api/auth/session 200 in 26ms
+ GET /admin 200 in 92ms
+ ✓ Compiled /admin/works in 180ms (560 modules)
+ GET /admin/works 200 in 320ms
+ GET /admin?_rsc=1qcri 200 in 118ms
+ GET /admin/skills 200 in 82ms
+ ✓ Compiled /admin/articles in 201ms (565 modules)
+ GET /admin/articles 200 in 317ms
+ GET /admin?_rsc=1qcri 200 in 89ms
+ ✓ Compiled /admin/profile in 272ms (571 modules)
+ GET /admin/profile 200 in 401ms
+ GET /admin?_rsc=1qcri 200 in 121ms
+ GET /admin/reviews 200 in 70ms
+ GET /admin/comments 200 in 70ms
+ ✓ Compiled /admin/messages in 228ms (576 modules)
+ GET /admin/messages 200 in 334ms
+ ✓ Compiled /admin/audit in 229ms (581 modules)
+ GET /admin/audit 200 in 334ms
+ GET / 200 in 113ms
+ GET /articles 200 in 63ms
+ ✓ Compiled /api/v1/articles in 212ms (583 modules)
+ GET /api/v1/articles 200 in 251ms
+ ✓ Compiled /articles/[id] in 245ms (588 modules)
+ GET /articles/cmsgzwk9t000p4zfeynxu3ro3 200 in 356ms
+ GET /api/v1/admin/works 200 in 22ms
+ GET /api/v1/admin/skills 200 in 18ms
+ GET /api/v1/admin/articles 200 in 17ms
+ GET /api/v1/admin/reviews 200 in 18ms
+ GET /api/v1/admin/profile 200 in 18ms
+ PUT /api/v1/admin/profile 200 in 27ms
+ GET /api/v1/admin/profile 200 in 17ms
+ PUT /api/v1/admin/profile 200 in 28ms
+ GET /api/v1/admin/profile 200 in 17ms
+ ✓ Compiled /api/v1/contact in 230ms (590 modules)
+ POST /api/v1/contact 200 in 273ms
+ GET /api/v1/admin/messages?read=false 200 in 22ms
+ ✓ Compiled /api/v1/comments in 231ms (592 modules)
+ POST /api/v1/comments 200 in 276ms
+ GET /api/v1/admin/comments?status=pending 200 in 21ms
+ GET /api/v1/admin/audit 200 in 31ms
+ ○ Compiling /admin/articles/[id] ...
+ ✓ Compiled /admin/articles/[id] in 610ms (860 modules)
+ GET /admin/articles/cmsgzwk9t000p4zfeynxu3ro3?_rsc=1t791 200 in 74ms
+ ✓ Compiled /api/v1/admin/works in 166ms (537 modules)
+ GET /api/v1/admin/works 401 in 684ms
+ ✓ Compiled /api/v1/admin/skills in 167ms (539 modules)
+ ✓ Compiled in 0ms (539 modules)
+ GET /admin/articles/cmsgzwk9t000p4zfeynxu3ro3?_rsc=31w6g 200 in 408ms
+ ✓ Compiled in 1ms (539 modules)
+ ✓ Compiled in 1ms (539 modules)
+ GET /api/v1/admin/skills 401 in 707ms
+ ✓ Compiled /api/v1/admin/articles in 0ms (539 modules)
+ ✓ Compiled (541 modules)
+ GET /admin/articles/cmsgzwk9t000p4zfeynxu3ro3?_rsc=31w6g 200 in 748ms
+ GET /api/v1/admin/articles 401 in 499ms
+ ✓ Compiled /api/v1/admin/profile in 249ms (543 modules)
+ ✓ Compiled in 0ms (543 modules)
+ ✓ Compiled in 0ms (543 modules)
+ ✓ Compiled in 1ms (543 modules)
+ PUT /api/v1/admin/profile 401 in 754ms
+ GET /admin/articles/cmsgzwk9t000p4zfeynxu3ro3?_rsc=31w6g 200 in 721ms
+ ✓ Compiled /api/v1/admin/reviews in 1ms (543 modules)
+ ✓ Compiled (545 modules)
+ GET /api/v1/admin/reviews 401 in 426ms
+ GET /admin/articles/cmsgzwk9t000p4zfeynxu3ro3?_rsc=31w6g 200 in 433ms
+ ✓ Compiled /api/v1/admin/comments in 190ms (547 modules)
+ ✓ Compiled in 0ms (547 modules)
+ ✓ Compiled in 0ms (547 modules)
+ ✓ Compiled in 0ms (547 modules)
+ GET /api/v1/admin/comments 401 in 763ms
+ GET /admin/articles/cmsgzwk9t000p4zfeynxu3ro3?_rsc=31w6g 200 in 709ms
+ ✓ Compiled /api/v1/admin/messages in 0ms (547 modules)
+ ✓ Compiled (549 modules)
+ GET /api/v1/admin/messages 401 in 406ms
+ GET /admin/articles/cmsgzwk9t000p4zfeynxu3ro3?_rsc=31w6g 200 in 407ms
+ ✓ Compiled /api/v1/admin/audit in 245ms (551 modules)
+ ✓ Compiled in 1ms (551 modules)
+ ✓ Compiled in 0ms (551 modules)
+ ✓ Compiled in 1ms (551 modules)
+ GET /api/v1/admin/audit 401 in 863ms
+ GET /admin/articles/cmsgzwk9t000p4zfeynxu3ro3?_rsc=31w6g 200 in 779ms
+ ✓ Compiled /api/v1/admin/works/[id] in 0ms (551 modules)
+ ✓ Compiled (553 modules)
+ DELETE /api/v1/admin/works/FAKEID 401 in 441ms
+ GET /admin/articles/cmsgzwk9t000p4zfeynxu3ro3?_rsc=31w6g 200 in 447ms
+ ✓ Compiled /api/auth/[...nextauth] in 189ms (555 modules)
+ ✓ Compiled in 0ms (555 modules)
+ ✓ Compiled in 0ms (555 modules)
+ ✓ Compiled in 1ms (555 modules)
+ GET /api/auth/csrf 200 in 788ms
+ GET /admin/articles/cmsgzwk9t000p4zfeynxu3ro3?_rsc=31w6g 200 in 797ms
+ ✓ Compiled in 1ms (555 modules)
+ POST /api/auth/callback/credentials 302 in 499ms
+ GET /admin/articles/cmsgzwk9t000p4zfeynxu3ro3?_rsc=31w6g 200 in 492ms
+ GET /api/auth/session 200 in 19ms
+ GET /admin 200 in 89ms
+ ✓ Compiled /admin/works in 281ms (560 modules)
+ GET /admin/works 200 in 391ms
+ ✓ Compiled /admin/skills in 201ms (565 modules)
+ GET /admin/skills 200 in 364ms
+ GET /admin/articles/cmsgzwk9t000p4zfeynxu3ro3?_rsc=31w6g 200 in 99ms
+ GET /admin/articles 200 in 81ms
+ ✓ Compiled /admin/profile in 288ms (571 modules)
+ GET /admin/profile 200 in 390ms
+ ✓ Compiled /admin/reviews in 323ms (577 modules)
+ GET /admin/reviews 200 in 432ms
+ ✓ Compiled /admin/comments in 238ms (582 modules)
+ GET /admin/comments 200 in 386ms
+ ✓ Compiled /admin/messages in 254ms (587 modules)
+ GET /admin/messages 200 in 348ms
+ ✓ Compiled /admin/audit in 257ms (592 modules)
+ GET /admin/audit 200 in 350ms
+ GET / 200 in 94ms
+ GET /articles 200 in 83ms
+ ✓ Compiled /api/v1/articles in 243ms (594 modules)
+ GET /api/v1/articles 200 in 286ms
+ GET /articles/cmsgzwk9t000p4zfeynxu3ro3 200 in 74ms
+ GET /api/v1/admin/works 200 in 25ms
+ GET /api/v1/admin/skills 200 in 19ms
+ GET /api/v1/admin/articles 200 in 21ms
+ GET /api/v1/admin/reviews 200 in 18ms
+ GET /api/v1/admin/profile 200 in 22ms
+ PUT /api/v1/admin/profile 200 in 29ms
+ GET /api/v1/admin/profile 200 in 17ms
+ PUT /api/v1/admin/profile 200 in 29ms
+ GET /api/v1/admin/profile 200 in 19ms
+ ✓ Compiled /api/v1/contact in 247ms (596 modules)
+ POST /api/v1/contact 200 in 293ms
+ GET /api/v1/admin/messages?read=false 200 in 22ms
+ ✓ Compiled /api/v1/admin/messages/[id] in 259ms (598 modules)
+ DELETE /api/v1/admin/messages/cmsimb3gj000x648a18f1nj39 200 in 338ms
+ GET /api/v1/admin/messages?read=false 200 in 20ms
+ ✓ Compiled /api/v1/comments in 269ms (600 modules)
+ POST /api/v1/comments 200 in 316ms
+ GET /api/v1/admin/comments?status=pending 200 in 26ms
+ ✓ Compiled /api/v1/admin/comments/[id] in 282ms (602 modules)
+ DELETE /api/v1/admin/comments/cmsimb4040010648a324kstzm 200 in 365ms
+ GET /api/v1/admin/comments?status=pending 200 in 23ms
+ GET /api/v1/admin/audit 200 in 33ms
+ GET /api/v1/admin/messages?read=false 200 in 19ms
+ DELETE /api/v1/admin/messages/cmsim63au000s648aynaewnjv 200 in 49ms
+ GET /api/v1/admin/comments?status=pending 200 in 21ms
+ DELETE /api/v1/admin/comments/cmsim63j8000u648alca8c9i3 200 in 29ms
+ ✓ Compiled in 263ms (750 modules)
+ ✓ Compiled /admin/login in 445ms (519 modules)
+ GET /admin/login?callbackUrl=http%3A%2F%2Flocalhost%3A3000%2Fadmin 200 in 559ms
+ GET /articles/cmsgzwk9t000s4zfeeqj8tcte 200 in 77ms
+ GET / 200 in 120ms
+ GET / 200 in 105ms
+ GET / 200 in 43ms
+ GET / 200 in 65ms
+ GET / 200 in 60ms
+ ✓ Compiled in 588ms (860 modules)
+ ✓ Compiled in 486ms (891 modules)
+ ✓ Compiled in 443ms (891 modules)
+ ✓ Compiled in 283ms (891 modules)
+ GET / 200 in 101ms
+ GET / 200 in 50ms
+ HEAD / 200 in 72ms
+ GET / 200 in 91ms
+ GET / 200 in 85ms
+ GET / 200 in 64ms
+ GET / 200 in 99ms
+ GET / 200 in 65ms
+ GET / 200 in 53ms
+ ✓ Compiled in 559ms (891 modules)
+ GET / 200 in 91ms
+ GET / 200 in 58ms
+ HEAD / 200 in 54ms
+ GET / 200 in 70ms
+ GET / 200 in 101ms
+ GET / 200 in 100ms
+ GET / 200 in 55ms
+ GET / 200 in 70ms
+ ✓ Compiled in 648ms (907 modules)
+ ✓ Compiled in 300ms (894 modules)
+ ✓ Compiled in 312ms (894 modules)
+ ✓ Compiled in 334ms (894 modules)
+ ✓ Compiled in 284ms (894 modules)
+ ✓ Compiled in 646ms (894 modules)
+ ✓ Compiled in 463ms (894 modules)
+ GET / 200 in 106ms
+ GET / 200 in 63ms
+ GET / 200 in 54ms
+ GET / 200 in 55ms
+ GET / 200 in 87ms
+ ✓ Compiled in 677ms (894 modules)
+ GET / 200 in 104ms
+ ✓ Compiled in 515ms (894 modules)
+ ✓ Compiled in 499ms (894 modules)
+ GET / 200 in 113ms
+ GET / 200 in 93ms
+ GET / 200 in 68ms
+ GET / 200 in 63ms
+ ✓ Compiled in 502ms (894 modules)
+ ✓ Compiled in 306ms (894 modules)
+ GET / 200 in 136ms
+ ✓ Compiled in 577ms (894 modules)
+ ✓ Compiled in 421ms (894 modules)
+ ✓ Compiled in 345ms (894 modules)
+ GET / 200 in 143ms
+ GET / 200 in 122ms
+ GET / 200 in 68ms
+ GET / 200 in 77ms
+ ✓ Compiled in 444ms (894 modules)
+ ✓ Compiled in 481ms (894 modules)
+ ✓ Compiled in 274ms (894 modules)
+ GET / 200 in 98ms
+ GET / 200 in 76ms
+ GET / 200 in 61ms
+ GET / 200 in 109ms
+ GET / 200 in 51ms
+ GET / 200 in 98ms
+ GET / 200 in 53ms
+ ✓ Compiled in 539ms (894 modules)
+ ✓ Compiled in 370ms (894 modules)
+ GET / 200 in 123ms
+ GET / 200 in 74ms
+ GET / 200 in 123ms
+ GET / 200 in 70ms
+ ✓ Compiled in 394ms (894 modules)
+ GET / 200 in 95ms
+ GET / 200 in 86ms
+ ✓ Compiled in 542ms (894 modules)
+ GET / 200 in 114ms
+ GET / 200 in 70ms
+ GET / 200 in 95ms
+ ✓ Compiled in 513ms (894 modules)
+ ✓ Compiled in 436ms (894 modules)
+ GET / 200 in 135ms
+ GET / 200 in 84ms
+ GET / 200 in 77ms
+ ✓ Compiled in 464ms (894 modules)
+ GET / 200 in 105ms
+ GET / 200 in 109ms
+ GET / 200 in 81ms
+ ✓ Compiled in 461ms (894 modules)
+ GET / 200 in 144ms
+ GET / 200 in 77ms
+ ✓ Compiled in 490ms (894 modules)
+ GET / 200 in 125ms
+ GET / 200 in 101ms
+ GET / 200 in 97ms
+ ✓ Compiled in 475ms (894 modules)
+ GET / 200 in 121ms
+ GET / 200 in 119ms
+ GET / 200 in 58ms
+ GET / 200 in 103ms
+ ✓ Compiled /admin in 416ms (536 modules)
+ GET /admin 200 in 593ms
+ GET / 200 in 130ms
+ GET / 200 in 67ms
+ GET / 200 in 78ms
+ GET / 200 in 78ms
+ GET / 200 in 73ms
+ GET / 200 in 57ms

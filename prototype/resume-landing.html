@@ -1,0 +1,999 @@
+<!DOCTYPE html>
+<!--
+  ============================================================================
+  Landing Page 风格「网页简历」模板
+  角色: 资深猎头总监 × Awwwards 获奖前端架构师 双核 Agent 产出
+  叙事骨架: HeroCard → 核心数据看板 → 时间倒序经历 → 技能雷达 → 项目精选 → 动态 → 推荐评价
+  ----------------------------------------------------------------------------
+  【如何替换内容】 搜索下方带 ▍REPLACE 注释的数据数组即可：
+    · HERO / 数据看板 / 经历 / 技能雷达 / 项目 / 推荐 / 动态 —— 均在 <script> 顶部对象
+    · 换主色：修改 :root 里的 --primary / --primary-2 两个变量（全站联动）
+  ============================================================================
+-->
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="全栈开发工程师 网页简历 · 个人能力与项目成果展示">
+<title>陈思远 · 全栈开发工程师 · 网页简历</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+<style>
+/* ===================== 主题变量（主色可替换）===================== */
+:root{
+  --primary:#00E5FF;          /* ▍REPLACE 主色1：青 */
+  --primary-2:#7C4DFF;        /* ▍REPLACE 主色2：紫 */
+  --bg-primary:#08080C;
+  --bg-secondary:#101018;
+  --bg-tertiary:#181826;
+  --border:#262636;
+  --text-primary:#F4F4FA;
+  --text-secondary:#9AA0B4;
+  --text-tertiary:#5A607A;
+  --success:#2DE2A0;
+  --warning:#FFB454;
+  --radius-sm:8px; --radius-md:12px; --radius-lg:18px; --radius-xl:24px;
+  /* 系统字体栈：零外部字体 */
+  --font-sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue","PingFang SC","Hiragino Sans GB","Microsoft YaHei","微软雅黑",Arial,sans-serif;
+  --font-mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+  --maxw:1180px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:var(--font-sans);background:var(--bg-primary);color:var(--text-primary);line-height:1.7;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+::selection{background:var(--primary);color:var(--bg-primary)}
+
+/* ===================== 极光背景 ===================== */
+.aurora{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+.aurora::before{content:"";position:absolute;inset:-20%;background:
+  radial-gradient(40% 35% at 20% 25%,color-mix(in srgb,var(--primary) 22%,transparent),transparent 70%),
+  radial-gradient(38% 32% at 82% 18%,color-mix(in srgb,var(--primary-2) 22%,transparent),transparent 70%),
+  radial-gradient(45% 40% at 60% 85%,color-mix(in srgb,var(--primary) 14%,transparent),transparent 70%),
+  radial-gradient(40% 35% at 15% 80%,color-mix(in srgb,var(--primary-2) 14%,transparent),transparent 70%);
+  filter:blur(40px);animation:drift 22s ease-in-out infinite alternate}
+.aurora-grid{position:absolute;inset:0;background-image:linear-gradient(color-mix(in srgb,var(--primary) 4%,transparent) 1px,transparent 1px),linear-gradient(90deg,color-mix(in srgb,var(--primary) 4%,transparent) 1px,transparent 1px);background-size:64px 64px;mask-image:radial-gradient(ellipse 80% 60% at 50% 30%,#000 10%,transparent 75%);opacity:.5}
+@keyframes drift{0%{transform:translate3d(0,0,0) scale(1)}50%{transform:translate3d(3%,-2%,0) scale(1.08)}100%{transform:translate3d(-2%,2%,0) scale(1.03)}}
+
+/* ===================== 顶部滚动进度 + 导航 ===================== */
+.scroll-progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--primary),var(--primary-2));z-index:1000;transition:width .1s linear}
+.nav{position:fixed;top:0;left:0;right:0;z-index:100;height:64px;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(16px,5vw,48px);background:rgba(8,8,12,.5);backdrop-filter:blur(14px);border-bottom:1px solid transparent;transition:border-color .3s,background .3s}
+.nav.scrolled{border-bottom-color:var(--border);background:rgba(8,8,12,.82)}
+.nav-logo{font-weight:700;font-size:17px;letter-spacing:-.02em}
+.nav-logo b{background:linear-gradient(135deg,var(--primary),var(--primary-2));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.nav-links{display:flex;gap:28px;align-items:center}
+.nav-links a{font-size:13.5px;color:var(--text-secondary);transition:color .2s;position:relative}
+.nav-links a:hover{color:var(--text-primary)}
+.nav-links a.active{color:var(--text-primary)}
+.nav-links a.active::after{content:"";position:absolute;left:0;right:0;bottom:-21px;height:2px;background:linear-gradient(90deg,var(--primary),var(--primary-2));border-radius:2px}
+.nav-links a.nav-dyn{color:var(--primary)}
+.nav-links a.nav-cta-link{padding:7px 16px;border-radius:99px;border:1px solid color-mix(in srgb,var(--primary) 45%,transparent);color:var(--primary);background:color-mix(in srgb,var(--primary) 8%,transparent);font-weight:600;transition:all .25s}
+.nav-links a.nav-cta-link:hover{background:var(--primary);color:var(--bg-primary);border-color:var(--primary);transform:translateY(-1px)}
+.nav-links a.nav-cta-link::after{display:none}
+
+/* ===================== 通用区块 ===================== */
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 clamp(16px,5vw,48px);position:relative;z-index:2}
+.section{padding:clamp(72px,11vw,130px) 0;position:relative;z-index:2}
+.sec-index{font-family:var(--font-mono);font-size:12px;letter-spacing:.18em;color:var(--primary);text-transform:uppercase}
+.sec-title{font-size:clamp(28px,5vw,46px);font-weight:700;letter-spacing:-.02em;margin:10px 0 8px;line-height:1.1}
+.sec-desc{color:var(--text-secondary);font-size:15px;max-width:520px}
+.sec-head{margin-bottom:clamp(36px,6vw,56px)}
+
+/* ===================== 进入动画 ===================== */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .7s cubic-bezier(.16,1,.3,1),transform .7s cubic-bezier(.16,1,.3,1)}
+.reveal.in-view{opacity:1;transform:none}
+.reveal.d1{transition-delay:.08s}.reveal.d2{transition-delay:.16s}.reveal.d3{transition-delay:.24s}.reveal.d4{transition-delay:.32s}
+
+/* ===================== 1. HeroCard ===================== */
+.hero{padding:clamp(120px,18vh,180px) 0 clamp(60px,9vw,100px);position:relative;z-index:2}
+.hero-card{position:relative;background:linear-gradient(160deg,color-mix(in srgb,var(--bg-secondary) 92%,transparent),color-mix(in srgb,var(--bg-tertiary) 70%,transparent));border:1px solid var(--border);border-radius:var(--radius-xl);padding:clamp(28px,5vw,56px);overflow:hidden;backdrop-filter:blur(8px)}
+.hero-card::before{content:"";position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--primary),var(--primary-2))}
+.hero-card::after{content:"";position:absolute;width:380px;height:380px;right:-120px;top:-120px;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--primary-2) 30%,transparent),transparent 70%);filter:blur(50px);pointer-events:none}
+.hero-status{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:9999px;font-family:var(--font-mono);font-size:12.5px;color:var(--primary);background:color-mix(in srgb,var(--primary) 10%,transparent);border:1px solid color-mix(in srgb,var(--primary) 28%,transparent);margin-bottom:24px}
+.hero-status .dot{width:7px;height:7px;border-radius:50%;background:var(--success);box-shadow:0 0 10px var(--success);animation:blink 2s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.4}}
+.hero-name{font-size:clamp(38px,8vw,76px);font-weight:800;letter-spacing:-.03em;line-height:1.02}
+.hero-name .grad{background:linear-gradient(135deg,var(--primary),var(--primary-2));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.hero-role{font-size:clamp(17px,3vw,22px);color:var(--text-primary);font-weight:500;margin-top:14px}
+.hero-tagline{color:var(--text-secondary);font-size:clamp(15px,2.4vw,18px);max-width:560px;margin-top:18px}
+.tag-row{display:flex;flex-wrap:wrap;gap:9px;margin-top:26px}
+.tag{font-family:var(--font-mono);font-size:12.5px;padding:6px 13px;border-radius:var(--radius-sm);background:var(--bg-tertiary);border:1px solid var(--border);color:var(--text-secondary)}
+.tag.hot{color:var(--primary);border-color:color-mix(in srgb,var(--primary) 30%,transparent)}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 26px;border-radius:var(--radius-sm);font-weight:600;font-size:14.5px;border:1px solid transparent;cursor:pointer;transition:transform .2s,box-shadow .3s,background .3s;position:relative;overflow:hidden}
+.btn-primary{background:var(--primary);color:var(--bg-primary)}
+.btn-primary:hover{box-shadow:0 10px 32px color-mix(in srgb,var(--primary) 45%,transparent);transform:translateY(-2px)}
+.btn-ghost{background:transparent;color:var(--text-primary);border-color:var(--border)}
+.btn-ghost:hover{border-color:var(--text-secondary);transform:translateY(-2px)}
+.btn svg{width:17px;height:17px;fill:currentColor}
+
+/* ===================== 2. 核心数据看板 ===================== */
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.stat{background:var(--bg-secondary);border:1px solid var(--border);border-radius:var(--radius-lg);padding:26px 24px;position:relative;overflow:hidden;transition:transform .3s,border-color .3s}
+.stat:hover{transform:translateY(-4px);border-color:color-mix(in srgb,var(--primary) 40%,transparent)}
+.stat::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:linear-gradient(var(--primary),var(--primary-2))}
+.stat-num{font-size:clamp(34px,6vw,48px);font-weight:800;letter-spacing:-.02em;background:linear-gradient(135deg,var(--primary),var(--primary-2));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;font-variant-numeric:tabular-nums}
+.stat-unit{font-size:18px;font-weight:600;margin-left:2px;-webkit-text-fill-color:initial;color:var(--text-primary)}
+.stat-label{color:var(--text-secondary);font-size:13.5px;margin-top:6px}
+
+/* ===================== 3. 时间倒序经历 ===================== */
+.timeline{position:relative;padding-left:clamp(22px,4vw,34px)}
+.timeline::before{content:"";position:absolute;left:7px;top:6px;bottom:6px;width:2px;background:linear-gradient(var(--primary),var(--primary-2),transparent)}
+.tl-item{position:relative;padding:0 0 clamp(28px,5vw,44px)}
+.tl-item:last-child{padding-bottom:0}
+.tl-item::before{content:"";position:absolute;left:calc(-1*clamp(22px,4vw,34px) + 1px);top:6px;width:14px;height:14px;border-radius:50%;background:var(--bg-primary);border:2px solid var(--primary);box-shadow:0 0 0 4px color-mix(in srgb,var(--primary) 14%,transparent)}
+.tl-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px 16px}
+.tl-date{font-family:var(--font-mono);font-size:12.5px;color:var(--primary);letter-spacing:.04em}
+.tl-role{font-size:clamp(18px,3vw,22px);font-weight:700}
+.tl-company{color:var(--text-secondary);font-size:14.5px}
+.tl-role .arrow{color:var(--text-tertiary);margin:0 6px;font-weight:400}
+.tl-desc{color:var(--text-secondary);font-size:14.5px;margin-top:10px;max-width:680px}
+.tl-tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px}
+.tl-tags span{font-family:var(--font-mono);font-size:11.5px;color:var(--text-tertiary);padding:4px 10px;border-radius:6px;background:var(--bg-tertiary);border:1px solid var(--border)}
+
+/* ===================== 4. 技能雷达 ===================== */
+.radar-layout{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,6vw,64px);align-items:center}
+.radar-box{display:flex;justify-content:center;align-items:center}
+.radar-svg{width:100%;max-width:420px;height:auto;overflow:visible}
+.radar-grid{fill:none;stroke:var(--border);stroke-width:1}
+.radar-axis{stroke:var(--border);stroke-width:1}
+.radar-area{fill:color-mix(in srgb,var(--primary) 26%,transparent);stroke:var(--primary);stroke-width:2;transform-origin:center;transform:scale(0);transition:transform .9s cubic-bezier(.16,1,.3,1) .2s}
+.radar-area.in-view{transform:scale(1)}
+.radar-dot{fill:var(--primary-2);stroke:var(--bg-primary);stroke-width:2}
+.radar-label{fill:var(--text-secondary);font-size:12px;font-family:var(--font-sans)}
+.radar-val{fill:var(--text-primary);font-size:11px;font-weight:700;font-family:var(--font-mono)}
+.radar-legend{display:flex;flex-direction:column;gap:14px}
+.leg-row{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 18px;background:var(--bg-secondary);border:1px solid var(--border);border-radius:var(--radius-md);transition:border-color .3s,transform .3s}
+.leg-row:hover{border-color:color-mix(in srgb,var(--primary) 40%,transparent);transform:translateX(4px)}
+.leg-name{font-weight:600;font-size:15px}
+.leg-bar{flex:1;height:6px;background:var(--bg-tertiary);border-radius:99px;overflow:hidden;max-width:220px}
+.leg-bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--primary),var(--primary-2));width:0;transition:width 1s cubic-bezier(.16,1,.3,1)}
+.leg-val{font-family:var(--font-mono);font-size:13px;color:var(--primary);min-width:38px;text-align:right}
+
+/* ===================== 5. 项目精选（Cover Flow）===================== */
+.works-header{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:16px;margin-bottom:8px}
+.works-hint{font-family:var(--font-mono);font-size:12px;color:var(--text-tertiary)}
+/* Swiper 容器：必须给固定高度让 coverflow 3D 有 perspective 参考 */
+.works-wrap{position:relative;padding:36px 0 56px}
+.swiper{width:100%;height:520px;overflow:hidden;position:relative}
+.swiper-wrapper{align-items:center;height:100%}
+/* 关键修复：固定宽度 + flex-shrink:0 避免被压缩变形 */
+.swiper-slide{width:380px!important;flex-shrink:0!important;height:auto;max-height:480px;background:var(--bg-secondary);border:1px solid var(--border);border-radius:var(--radius-lg);overflow:hidden;transition:border-color .4s,box-shadow .4s,opacity .4s;cursor:pointer}
+.swiper-slide-active{border-color:var(--primary);box-shadow:0 20px 60px color-mix(in srgb,var(--primary) 22%,transparent);opacity:1!important;z-index:2}
+.work-cover{aspect-ratio:16/10;background:linear-gradient(135deg,color-mix(in srgb,var(--primary) 8%,transparent),color-mix(in srgb,var(--primary-2) 8%,transparent)),var(--bg-tertiary);display:flex;align-items:center;justify-content:center;position:relative}
+.work-cover-num{position:absolute;top:14px;left:18px;font-size:42px;font-weight:800;color:var(--bg-primary);opacity:.45}
+.work-cover-text{font-family:var(--font-mono);font-size:13px;color:var(--text-tertiary)}
+.work-info{padding:24px 26px 26px}
+.work-badges{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap;align-items:center}
+.badge{padding:4px 10px;border-radius:6px;font-size:11px;font-weight:600;font-family:var(--font-mono)}
+.badge-live{background:color-mix(in srgb,var(--success) 14%,transparent);color:var(--success)}
+.badge-dev{background:color-mix(in srgb,var(--warning) 16%,transparent);color:var(--warning)}
+.badge-concept{background:color-mix(in srgb,var(--text-tertiary) 22%,transparent);color:var(--text-secondary)}
+.badge-type{background:var(--bg-tertiary);color:var(--text-secondary)}
+.badge-num{background:transparent;color:var(--text-tertiary);font-weight:700;letter-spacing:.05em;padding-left:0}
+.work-title{font-size:21px;font-weight:700;margin-bottom:8px}
+.work-desc{font-size:13.5px;color:var(--text-secondary);margin-bottom:14px}
+.work-tech{display:flex;flex-wrap:wrap;gap:6px}
+.work-tech span{font-family:var(--font-mono);font-size:11px;color:var(--text-tertiary)}
+.sw-arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:10;width:46px;height:46px;background:var(--bg-secondary);border:1px solid var(--border);border-radius:50%;color:var(--text-secondary);transition:all .3s;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:700}
+.sw-arrow.swiper-button-prev{left:18px}
+.sw-arrow.swiper-button-next{right:18px}
+.sw-arrow::after{display:none}
+.sw-arrow:hover{border-color:var(--primary);color:var(--primary);transform:translateY(-50%) scale(1.08)}
+.sw-arrow.swiper-button-disabled{opacity:.3;cursor:not-allowed}
+.sw-dots{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);display:flex;gap:8px;z-index:10}
+.sw-dots .swiper-pagination-bullet{background:var(--border);opacity:1;width:8px;height:8px;border-radius:4px;transition:all .3s;cursor:pointer}
+.sw-dots .swiper-pagination-bullet-active{background:var(--primary);width:24px}
+/* 联动详情面板 */
+.detail-panel{max-width:980px;margin:8px auto 0}
+.detail-card{background:var(--bg-secondary);border:1px solid var(--border);border-radius:var(--radius-xl);overflow:hidden;transition:opacity .4s,transform .4s}
+.detail-card.switching{opacity:0;transform:translateY(12px)}
+.detail-top{display:grid;grid-template-columns:1.15fr .85fr}
+.detail-preview{aspect-ratio:16/10;background:linear-gradient(135deg,color-mix(in srgb,var(--primary) 8%,transparent),color-mix(in srgb,var(--primary-2) 8%,transparent)),var(--bg-tertiary);display:flex;align-items:center;justify-content:center}
+.detail-preview-text{font-family:var(--font-mono);font-size:14px;color:var(--text-tertiary)}
+.detail-info{padding:clamp(22px,4vw,34px);display:flex;flex-direction:column;justify-content:center}
+.detail-badges{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap}
+.detail-title{font-size:clamp(22px,4vw,28px);font-weight:700;margin-bottom:8px}
+.detail-desc{font-size:14px;color:var(--text-secondary);margin-bottom:10px}
+.detail-role{font-size:12.5px;color:var(--primary);font-family:var(--font-mono);margin-bottom:18px}
+.detail-tech{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:22px}
+.detail-tech span{font-family:var(--font-mono);font-size:11.5px;padding:4px 10px;border-radius:6px;background:var(--bg-tertiary);border:1px solid var(--border);color:var(--text-secondary)}
+.detail-actions{display:flex;flex-wrap:wrap;gap:8px}
+.detail-actions .btn{padding:10px 18px;font-size:13px}
+.case-expand{max-height:0;overflow:hidden;transition:max-height .6s ease;border-top:1px solid transparent}
+.case-expand.open{max-height:2200px;border-top-color:var(--border)}
+.case-inner{padding:clamp(24px,5vw,46px)}
+.case-block{margin-bottom:34px}
+.case-block:last-child{margin-bottom:0}
+.case-label{font-family:var(--font-mono);font-size:12.5px;color:var(--primary);margin-bottom:6px}
+.case-h{font-size:21px;font-weight:700;margin-bottom:12px}
+.case-block p{color:var(--text-secondary);font-size:14.5px;margin-bottom:8px}
+.case-block ul{list-style:none;margin:10px 0}
+.case-block li{color:var(--text-secondary);font-size:14.5px;padding:5px 0 5px 20px;position:relative}
+.case-block li::before{content:"◆";position:absolute;left:0;color:var(--primary);font-size:9px;top:9px}
+.case-results{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:22px 0}
+.case-result{text-align:center;padding:18px;background:var(--bg-tertiary);border-radius:var(--radius-md)}
+.case-result-num{font-size:clamp(22px,4vw,28px);font-weight:800;color:var(--primary)}
+.case-result-label{font-size:12px;color:var(--text-secondary);margin-top:4px}
+
+/* ===================== 6. 动态（首页引导 + 整页视图）===================== */
+.articles-lead{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:20px;background:linear-gradient(160deg,color-mix(in srgb,var(--bg-secondary) 92%,transparent),var(--bg-tertiary));border:1px solid var(--border);border-radius:var(--radius-lg);padding:clamp(24px,4vw,36px);transition:border-color .3s,transform .3s}
+.articles-lead:hover{border-color:color-mix(in srgb,var(--primary) 40%,transparent);transform:translateY(-2px)}
+.articles-lead-num{font-size:clamp(36px,7vw,56px);font-weight:800;letter-spacing:-.02em;background:linear-gradient(135deg,var(--primary),var(--primary-2));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.articles-lead-meta{color:var(--text-secondary);font-size:14px;margin-top:4px}
+.articles-lead-btn{display:inline-flex;align-items:center;gap:8px;padding:13px 24px;border-radius:var(--radius-sm);font-weight:600;font-size:14.5px;color:var(--bg-primary);background:var(--primary);cursor:pointer;transition:box-shadow .3s,transform .2s;white-space:nowrap}
+.articles-lead-btn:hover{box-shadow:0 10px 32px color-mix(in srgb,var(--primary) 45%,transparent);transform:translateY(-2px)}
+
+/* 动态 整页视图（保留顶部导航，非遮罩层，与全站同风格）*/
+.view-articles{display:block;min-height:100vh;position:relative;z-index:2;padding-bottom:clamp(70px,10vw,120px)}
+.view-articles.hidden{display:none}
+.articles-head-pad{padding-top:clamp(92px,13vh,124px)}
+.articles-bar{display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:14px;margin-bottom:4px}
+.articles-bar-title{display:flex;flex-direction:column}
+.articles-bar-title h2{font-size:clamp(28px,5vw,46px);font-weight:700;letter-spacing:-.02em;margin:10px 0 8px;line-height:1.1}
+.articles-bar-title span{font-family:var(--font-mono);font-size:12.5px;color:var(--text-tertiary)}
+.articles-back{display:inline-flex;align-items:center;gap:6px;font-family:var(--font-mono);font-size:12.5px;color:var(--text-secondary);background:var(--bg-secondary);border:1px solid var(--border);border-radius:9999px;padding:8px 15px;cursor:pointer;transition:all .25s;white-space:nowrap}
+.articles-back:hover{border-color:var(--primary);color:var(--primary);transform:translateX(-3px)}
+.articles-end{text-align:center;color:var(--text-tertiary);font-family:var(--font-mono);font-size:12.5px;padding:34px 0 0}
+.articles-tabs{display:flex;gap:8px;margin:10px 0 30px;overflow-x:auto;scrollbar-width:none}
+.articles-tabs::-webkit-scrollbar{display:none}
+.atab{flex-shrink:0;padding:7px 15px;border-radius:9999px;font-size:13px;font-family:var(--font-mono);color:var(--text-secondary);background:var(--bg-secondary);border:1px solid var(--border);cursor:pointer;transition:all .25s;white-space:nowrap}
+.atab:hover{border-color:var(--text-secondary)}
+.atab.active{color:var(--bg-primary);background:var(--primary);border-color:var(--primary)}
+.articles-scroll{flex:1;scrollbar-width:thin;scrollbar-color:var(--border) transparent}
+.articles-sentinel{height:1px}
+/* 动态卡片（overlay 内）*/
+.article-card{background:var(--bg-secondary);border:1px solid var(--border);border-radius:var(--radius-lg);padding:clamp(18px,3vw,26px);display:grid;grid-template-columns:48px 1fr;gap:18px;margin-bottom:14px;transition:border-color .3s,transform .3s}
+.article-card:hover{border-color:color-mix(in srgb,var(--primary) 40%,transparent);transform:translateY(-2px)}
+.article-num{font-family:var(--font-mono);font-size:20px;font-weight:700;color:var(--text-tertiary);line-height:1;padding-top:2px}
+.article-body{min-width:0}
+.article-head{display:flex;align-items:flex-start;gap:14px;justify-content:space-between;flex-wrap:wrap}
+.article-title{font-size:clamp(16px,2.4vw,19px);font-weight:700;line-height:1.45;flex:1;min-width:0}
+.article-badges{display:flex;gap:7px;flex-shrink:0;flex-wrap:wrap}
+.a-badge{font-family:var(--font-mono);font-size:10.5px;padding:3px 9px;border-radius:6px;font-weight:600;white-space:nowrap}
+.a-badge-original{background:color-mix(in srgb,var(--primary) 14%,transparent);color:var(--primary)}
+.a-badge-repost{background:color-mix(in srgb,var(--primary-2) 16%,transparent);color:var(--primary-2)}
+.a-badge-cat{background:var(--bg-tertiary);color:var(--text-secondary);border:1px solid var(--border)}
+.article-source{display:inline-flex;align-items:center;gap:6px;font-family:var(--font-mono);font-size:12px;padding:5px 10px;border-radius:6px;background:var(--bg-tertiary);border:1px solid var(--border);color:var(--text-secondary);white-space:nowrap;flex-shrink:0}
+.article-source .x{color:var(--primary-2);font-weight:700}
+.article-summary{color:var(--text-secondary);font-size:14px;line-height:1.8;margin-top:12px;max-width:780px}
+.article-foot{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-top:18px;padding-top:14px;border-top:1px solid var(--border)}
+.article-link{color:var(--primary);font-size:13.5px;font-weight:500;display:inline-flex;align-items:center;gap:5px;transition:gap .2s}
+.article-link:hover{gap:9px}
+.article-actions{display:flex;align-items:center;gap:6px}
+.act-btn{display:inline-flex;align-items:center;gap:5px;padding:6px 12px;background:transparent;border:1px solid var(--border);border-radius:9999px;color:var(--text-secondary);font-size:12.5px;cursor:pointer;transition:all .2s;font-family:inherit}
+.act-btn:hover{border-color:color-mix(in srgb,var(--primary) 40%,transparent);color:var(--primary)}
+.act-btn.liked{border-color:color-mix(in srgb,var(--primary) 50%,transparent);color:var(--primary);background:color-mix(in srgb,var(--primary) 8%,transparent)}
+.act-btn svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.act-btn.liked svg{fill:currentColor;stroke:currentColor}
+.articles-empty{text-align:center;color:var(--text-tertiary);padding:60px 0;font-family:var(--font-mono);font-size:13px}
+
+/* ===================== 7. 推荐评价 ===================== */
+.reco-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.reco{background:var(--bg-secondary);border:1px solid var(--border);border-radius:var(--radius-lg);padding:26px;display:flex;flex-direction:column;gap:16px;transition:transform .3s,border-color .3s}
+.reco:hover{transform:translateY(-5px);border-color:color-mix(in srgb,var(--primary) 35%,transparent)}
+.reco-stars{color:var(--primary);font-size:14px;letter-spacing:2px}
+.reco-quote{font-size:14.5px;color:var(--text-primary);line-height:1.75;flex:1}
+.reco-quote::before{content:"\201C";font-size:34px;color:var(--primary);font-family:Georgia,serif;line-height:0;vertical-align:-12px;margin-right:4px}
+.reco-author{display:flex;align-items:center;gap:12px;border-top:1px solid var(--border);padding-top:16px}
+.reco-avatar{width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,var(--primary),var(--primary-2));display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--bg-primary);font-size:15px;flex-shrink:0}
+.reco-name{font-weight:600;font-size:14.5px}
+.reco-role{font-size:12.5px;color:var(--text-secondary)}
+
+/* ===================== 浮动按钮栈（联系 + 动态） ===================== */
+.fab-stack{position:fixed;right:clamp(16px,3vw,32px);bottom:clamp(20px,4vw,36px);z-index:90;display:flex;flex-direction:column;align-items:flex-end;gap:14px}
+.fab{width:54px;height:54px;border-radius:50%;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 28px rgba(0,0,0,.45);transition:transform .3s,box-shadow .3s;position:relative;flex-shrink:0}
+.fab svg{width:24px;height:24px;fill:var(--bg-primary)}
+.fab:hover{transform:scale(1.1)}
+.fab-mail{background:var(--primary);box-shadow:0 8px 28px color-mix(in srgb,var(--primary) 45%,transparent);opacity:0;pointer-events:none;transform:translateY(20px)}
+.fab-mail.show{opacity:1;pointer-events:auto;transform:none}
+.fab-mail:hover{box-shadow:0 8px 28px color-mix(in srgb,var(--primary) 55%,transparent)}
+.fab-mail .fab-pulse{position:absolute;inset:0;border-radius:50%;border:2px solid var(--primary);animation:fabPulse 2.2s infinite}
+@keyframes fabPulse{0%{transform:scale(1);opacity:.8}100%{transform:scale(1.5);opacity:0}}
+.fab-dyn{background:linear-gradient(135deg,var(--primary-2),var(--primary));box-shadow:0 8px 28px color-mix(in srgb,var(--primary-2) 45%,transparent)}
+.fab-dyn:hover{box-shadow:0 8px 28px color-mix(in srgb,var(--primary-2) 60%,transparent)}
+.fab-dyn svg{fill:#fff;stroke:#fff;stroke-width:1.4}
+
+/* ===================== 联系弹窗 ===================== */
+.modal-overlay{position:fixed;inset:0;z-index:1002;background:color-mix(in srgb,var(--bg-primary) 80%,transparent);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:20px;opacity:0;pointer-events:none;transition:opacity .3s ease}
+.modal-overlay.open{opacity:1;pointer-events:auto}
+.modal-card{width:100%;max-width:440px;background:var(--bg-secondary);border:1px solid var(--border);border-radius:var(--radius-xl);padding:clamp(24px,5vw,34px);position:relative;transform:translateY(20px) scale(.98);transition:transform .35s cubic-bezier(.16,1,.3,1);max-height:90vh;overflow-y:auto}
+.modal-overlay.open .modal-card{transform:none}
+.modal-card::before{content:"";position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--primary),var(--primary-2))}
+.modal-head{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:22px}
+.modal-head h3{font-size:22px;font-weight:700;letter-spacing:-.01em}
+.modal-head p{color:var(--text-secondary);font-size:13.5px;margin-top:6px}
+.modal-close{width:34px;height:34px;border-radius:50%;border:1px solid var(--border);background:var(--bg-tertiary);color:var(--text-secondary);font-size:18px;cursor:pointer;flex-shrink:0;transition:all .25s}
+.modal-close:hover{border-color:var(--primary);color:var(--primary);transform:rotate(90deg)}
+.field{margin-bottom:16px}
+.field label{display:block;font-size:13px;color:var(--text-secondary);margin-bottom:7px;font-weight:500}
+.field input,.field textarea{width:100%;background:var(--bg-tertiary);border:1px solid var(--border);border-radius:var(--radius-sm);padding:11px 14px;color:var(--text-primary);font-family:inherit;font-size:14px;transition:border-color .25s;resize:vertical}
+.field input:focus,.field textarea:focus{outline:none;border-color:var(--primary)}
+.field textarea{min-height:96px;line-height:1.6}
+.field-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.modal-submit{width:100%;margin-top:6px;padding:13px;border:none;border-radius:var(--radius-sm);background:var(--primary);color:var(--bg-primary);font-weight:700;font-size:14.5px;font-family:inherit;cursor:pointer;transition:box-shadow .3s,transform .2s}
+.modal-submit:hover{box-shadow:0 8px 26px color-mix(in srgb,var(--primary) 45%,transparent);transform:translateY(-1px)}
+.modal-sent{text-align:center;padding:20px 0;display:none}
+.modal-sent.show{display:block}
+.modal-sent .check{width:56px;height:56px;border-radius:50%;background:color-mix(in srgb,var(--success) 16%,transparent);border:1px solid var(--success);color:var(--success);display:flex;align-items:center;justify-content:center;font-size:28px;margin:0 auto 14px}
+.modal-sent p{color:var(--text-primary);font-size:15px}
+.modal-sent span{color:var(--text-secondary);font-size:13px;display:block;margin-top:6px}
+
+/* ===================== 页脚 ===================== */
+.footer{border-top:1px solid var(--border);padding:clamp(40px,7vw,64px) 0;position:relative;z-index:2}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr;gap:32px;align-items:center}
+.footer-info p{font-family:var(--font-mono);font-size:13px;color:var(--text-tertiary);margin-bottom:8px}
+.footer-name{font-size:clamp(24px,4vw,32px);font-weight:800;letter-spacing:-.02em;margin-bottom:10px}
+.footer-name .grad{background:linear-gradient(135deg,var(--primary),var(--primary-2));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.footer-links{display:flex;flex-wrap:wrap;gap:12px;justify-content:flex-end}
+.footer-link{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;background:var(--bg-secondary);border:1px solid var(--border);border-radius:var(--radius-sm);font-size:13px;color:var(--text-secondary);transition:all .3s}
+.footer-link:hover{border-color:var(--primary);color:var(--primary);transform:translateY(-2px)}
+.footer-link.primary{color:var(--primary);border-color:color-mix(in srgb,var(--primary) 40%,transparent)}
+.proto-note{position:fixed;bottom:16px;left:16px;background:color-mix(in srgb,var(--primary-2) 16%,transparent);border:1px solid var(--primary-2);border-radius:var(--radius-sm);padding:7px 14px;font-family:var(--font-mono);font-size:11.5px;color:var(--primary-2);z-index:200}
+
+/* ===================== 响应式 ===================== */
+@media(max-width:900px){
+  .stats-grid{grid-template-columns:repeat(2,1fr)}
+  .radar-layout{grid-template-columns:1fr;gap:36px}
+  .reco-grid{grid-template-columns:1fr}
+  .detail-top{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr;gap:24px}
+  .footer-links{justify-content:flex-start}
+}
+@media(max-width:620px){
+  .nav-links{display:none}
+  .case-results{grid-template-columns:1fr}
+  .hero-actions .btn{flex:1;justify-content:center}
+  .article-card{grid-template-columns:1fr;gap:8px}
+  .article-num{font-size:18px}
+  .article-head{flex-direction:column;gap:10px}
+  .article-badges{order:2}
+  .article-source{align-self:flex-start}
+  .field-row{grid-template-columns:1fr}
+}
+/* ===================== 无障碍：尊重 reduce motion ===================== */
+@media(prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .reveal{opacity:1!important;transform:none!important}
+  .radar-area{transform:scale(1)!important}
+  .leg-bar i{width:var(--w)!important}
+  .aurora::before{animation:none!important}
+  .modal-overlay,.modal-card{transition:none!important}
+}
+</style>
+</head>
+<body>
+<div class="aurora"><div class="aurora-grid"></div></div>
+<div class="scroll-progress"></div>
+<div class="proto-note">Landing 简历模板 · v3 · 动态全屏化 + 联系弹窗</div>
+
+<!-- 浮动按钮栈 -->
+<div class="fab-stack">
+  <button class="fab fab-mail" id="fabMail" onclick="openContact()" aria-label="联系我">
+    <div class="fab-pulse"></div>
+    <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+  </button>
+  <button class="fab fab-dyn" id="fabDyn" onclick="switchView('articles')" aria-label="我的动态">
+    <svg viewBox="0 0 24 24"><path d="M4 3h13a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H8l-4 4V5a2 2 0 0 1 2-2z"/><circle cx="8" cy="9.5" r="1.1" fill="#08080C"/><circle cx="11" cy="9.5" r="1.1" fill="#08080C"/><path d="M14 12.5c0 2-3 2-3 0" stroke="#08080C" stroke-width="1.4" fill="none" stroke-linecap="round"/></svg>
+  </button>
+</div>
+
+<!-- 联系弹窗 -->
+<div class="modal-overlay" id="contactModal" onclick="if(event.target===this)closeContact()">
+  <div class="modal-card">
+    <button class="modal-close" onclick="closeContact()" aria-label="关闭">×</button>
+    <div class="modal-head">
+      <div><h3>聊聊？</h3><p>留下联系方式，我通常 24h 内回复。</p></div>
+    </div>
+    <form id="contactForm" onsubmit="return submitContact(event)">
+      <div class="field"><label>姓名</label><input type="text" id="cName" placeholder="怎么称呼你" required></div>
+      <div class="field-row">
+        <div class="field"><label>邮箱</label><input type="email" id="cEmail" placeholder="name@mail.com"></div>
+        <div class="field"><label>电话</label><input type="tel" id="cPhone" placeholder="选填"></div>
+      </div>
+      <div class="field"><label>想聊点什么</label><textarea id="cMsg" placeholder="合作、求职、或者单纯交个朋友都行…" required></textarea></div>
+      <button class="modal-submit" type="submit">发送消息</button>
+    </form>
+    <div class="modal-sent" id="contactSent">
+      <div class="check">✓</div>
+      <p>已收到，谢谢！</p>
+      <span>我会通过你留的方式尽快回复。</span>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== 动态 整页视图（保留顶部导航，非遮罩层） ===================== -->
+<div id="viewArticles" class="view-articles hidden">
+  <div class="wrap articles-head-pad">
+    <div class="articles-bar">
+      <div class="articles-bar-title">
+        <div class="sec-index">动态</div>
+        <h2>我写的 &amp; 我收藏的</h2>
+        <span>技术 / 产品 / AI 精选与复盘 · 共 <b id="articlesCount" style="color:var(--primary)"></b> 条 · 持续更新</span>
+      </div>
+      <button class="articles-back" onclick="switchView('home')">← 返回首页</button>
+    </div>
+    <div class="articles-tabs" id="articlesTabs">
+      <button class="atab active" data-f="all">全部</button>
+      <button class="atab" data-f="original">原创</button>
+      <button class="atab" data-f="repost">转载</button>
+      <button class="atab" data-f="tech">技术</button>
+      <button class="atab" data-f="product">产品</button>
+      <button class="atab" data-f="ai">AI</button>
+    </div>
+    <div id="articlesList"></div>
+    <div class="articles-sentinel" id="articlesSentinel"></div>
+    <div class="articles-end" id="articlesEnd" style="display:none">— 已经到底啦 · 共 <span id="articlesTotal"></span> 条 —</div>
+  </div>
+</div>
+
+<nav class="nav" id="nav">
+  <div class="nav-logo">陈思远<b>.</b>dev</div>
+  <div class="nav-links">
+    <a href="#home" data-nav="home">首页</a><a href="#skills" data-nav="skills">技能</a><a href="#works" data-nav="works">项目</a><a href="#articles" data-nav="articles" class="nav-dyn">动态</a><a href="#experience" data-nav="experience">经历</a><a href="#reco" data-nav="reco">评价</a><a href="#contact" data-nav="contact" class="nav-cta-link">联系我们</a>
+  </div>
+</nav>
+
+<!-- ===================== 首页视图（可切换隐藏） ===================== -->
+<div id="viewHome">
+<!-- ===================== 1. HERO CARD ===================== -->
+<header class="hero wrap" id="home">
+  <div class="hero-card reveal">
+    <div class="hero-status"><span class="dot"></span> 开放工作机会 · 欢迎联系</div>
+    <h1 class="hero-name">陈思远<span class="grad">.</span></h1>
+    <div class="hero-role">全栈开发工程师 · Full-Stack Engineer</div>
+    <p class="hero-tagline">6 年 Web 全栈与 AI 应用落地经验，擅长把模糊的想法快速做成能跑、能上线、能说服人的产品。前端到后端、架构到部署，端到端负责。</p>
+    <div class="tag-row">
+      <span class="tag hot">Next.js</span><span class="tag hot">TypeScript</span><span class="tag">React</span>
+      <span class="tag">Node.js</span><span class="tag hot">AI / LLM 应用</span><span class="tag">PostgreSQL</span>
+      <span class="tag">云原生 / DevOps</span><span class="tag">产品设计</span>
+    </div>
+    <div class="hero-actions">
+      <a href="#works" class="btn btn-primary">查看项目精选 <svg viewBox="0 0 24 24"><path d="M5 12h14l-6-6m6 6l-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <a href="#articles" class="btn btn-ghost" onclick="switchView('articles');return false">看我的动态 ↗</a>
+    </div>
+  </div>
+</header>
+
+<!-- ===================== 2. 核心数据看板 ===================== -->
+<section class="section wrap" id="stats">
+  <div class="sec-head reveal">
+    <div class="sec-index">02 / 核心数据看板</div>
+    <h2 class="sec-title">用数字说话</h2>
+    <p class="sec-desc">猎头与面试官最先扫的，是能证伪的硬指标。</p>
+  </div>
+  <div class="stats-grid">
+    <div class="stat reveal d1"><div class="stat-num" data-count="6" data-suffix="+">0</div><div class="stat-label">年全栈开发经验</div></div>
+    <div class="stat reveal d2"><div class="stat-num" data-count="24" data-suffix="+">0</div><div class="stat-label">主导 / 参与交付项目</div></div>
+    <div class="stat reveal d3"><div class="stat-num" data-count="8" data-suffix="">0</div><div class="stat-label">精通技术栈</div></div>
+    <div class="stat reveal d4"><div class="stat-num" data-count="3" data-suffix="年">0</div><div class="stat-label">AI 应用落地实践</div></div>
+  </div>
+</section>
+
+<!-- ===================== 3. 时间倒序经历 ===================== -->
+<section class="section wrap" id="experience">
+  <div class="sec-head reveal">
+    <div class="sec-index">03 / 时间倒序经历</div>
+    <h2 class="sec-title">职业轨迹</h2>
+    <p class="sec-desc">从工程执行到技术主导，逐步扩大负责边界。</p>
+  </div>
+  <div class="timeline" id="timeline"></div>
+</section>
+
+<!-- ===================== 4. 技能雷达 ===================== -->
+<section class="section wrap" id="skills">
+  <div class="sec-head reveal">
+    <div class="sec-index">04 / 技能雷达</div>
+    <h2 class="sec-title">能力版图</h2>
+    <p class="sec-desc">六维自评：广度与深度一目了然。</p>
+  </div>
+  <div class="radar-layout">
+    <div class="radar-box reveal">
+      <svg class="radar-svg" id="radarSvg" viewBox="0 0 320 320" role="img" aria-label="技能雷达图"></svg>
+    </div>
+    <div class="radar-legend" id="radarLegend"></div>
+  </div>
+</section>
+
+<!-- ===================== 5. 项目精选 ===================== -->
+<section class="section wrap" id="works">
+  <div class="works-header reveal">
+    <div><div class="sec-index">05 / 项目精选</div><h2 class="sec-title">做过什么</h2></div>
+    <p class="works-hint">滑动选择 · 下方查看详情 / 案例</p>
+  </div>
+  <div class="works-wrap">
+    <div class="swiper worksSwiper"><div class="swiper-wrapper" id="swiperWrapper"></div></div>
+    <div class="swiper-button-prev sw-arrow" aria-label="上一个">‹</div>
+    <div class="swiper-button-next sw-arrow" aria-label="下一个">›</div>
+    <div class="swiper-pagination sw-dots"></div>
+  </div>
+  <div class="detail-panel"><div class="detail-card" id="detailCard">
+    <div class="detail-top">
+      <div class="detail-preview"><span class="detail-preview-text" id="detailPreviewText"></span></div>
+      <div class="detail-info">
+        <div class="detail-badges" id="detailBadges"></div>
+        <h3 class="detail-title" id="detailTitle"></h3>
+        <p class="detail-desc" id="detailDesc"></p>
+        <p class="detail-role" id="detailRole"></p>
+        <div class="detail-tech" id="detailTech"></div>
+        <div class="detail-actions" id="detailActions"></div>
+      </div>
+    </div>
+    <div class="case-expand" id="caseExpand"><div class="case-inner" id="caseContent"></div></div>
+  </div></div>
+</section>
+
+<!-- ===================== 6. 动态（首页引导） ===================== -->
+<section class="section wrap" id="articles">
+  <div class="sec-head reveal">
+    <div class="sec-index">06 / 动态</div>
+    <h2 class="sec-title">我写的 &amp; 我收藏的</h2>
+    <p class="sec-desc">技术 / 产品 / AI 行业里值得反复读的精选，以及自己的一些复盘。点开看全部。</p>
+  </div>
+  <div class="articles-lead reveal" onclick="switchView('articles')" style="cursor:pointer">
+    <div>
+      <div class="articles-lead-num" id="articlesLeadNum">0</div>
+      <div class="articles-lead-meta">条动态 · 原创 + 转载 · 持续更新</div>
+    </div>
+    <div class="articles-lead-btn">查看全部动态 →</div>
+  </div>
+</section>
+
+<!-- ===================== 7. 推荐评价 ===================== -->
+<section class="section wrap" id="reco">
+  <div class="sec-head reveal">
+    <div class="sec-index">07 / 推荐评价</div>
+    <h2 class="sec-title">别人怎么评价我</h2>
+    <p class="sec-desc">来自直属领导、合作产品与创业合伙人的真实背书。</p>
+  </div>
+  <div class="reco-grid" id="recoGrid"></div>
+</section>
+
+<!-- ===================== 页脚 / 联系 ===================== -->
+<footer class="footer" id="contact">
+  <div class="wrap footer-grid">
+    <div class="footer-info">
+      <div class="footer-name">一起做点<span class="grad">靠谱的产品</span>？</div>
+      <p>// 陈思远 · 全栈开发工程师</p>
+      <p>// 项目 / 作品集 / 可提供的技术咨询</p>
+      <p>// 通常 24h 内回复</p>
+    </div>
+    <div class="footer-links">
+      <a href="mailto:hi@chensiyuan.dev" class="footer-link">✉ 邮箱</a>
+      <a href="#" class="footer-link">⌥ GitHub</a>
+      <a href="#" class="footer-link">✦ 微信</a>
+      <a href="#" class="footer-link primary" onclick="openContact();return false">✎ 写消息</a>
+    </div>
+  </div>
+</footer>
+</div><!-- /viewHome -->
+
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+<script>
+/* ▍REPLACE 数据区：替换以下对象即可完成内容定制 ==================== */
+const HERO = { name:'陈思远', role:'全栈开发工程师' };
+
+const EXPERIENCE = [
+  { date:'2024 — 至今', role:'高级全栈开发工程师', company:'某 AI 科技公司',
+    desc:'主导 AI 产品从 0 到 1 全栈落地，负责核心链路架构与性能优化，带 3 人小组。',
+    tags:['Next.js','LLM 应用','PostgreSQL','团队协同'] },
+  { date:'2022 — 2024', role:'前端技术负责人', company:'某互联网公司',
+    desc:'负责核心业务前端架构与组件库建设，推动性能优化，首屏 LCP 从 3.4s 降到 1.6s。',
+    tags:['前端架构','性能优化','组件库','TypeScript'] },
+  { date:'2020 — 2022', role:'Web 全栈工程师', company:'某创业公司',
+    desc:'从需求到上线全流程参与，独立交付多个 B 端后台与对外落地页，支撑业务早期增长。',
+    tags:['全栈','Node.js','独立交付'] },
+  { date:'2018 — 2020', role:'初级前端工程师', company:'某软件公司',
+    desc:'参与企业级中后台开发，夯实工程化与组件化基础，建立对高质量交付的偏好。',
+    tags:['中后台','工程化','基础夯实'] },
+];
+
+const RADAR = [
+  { label:'前端工程', value:95 },
+  { label:'后端 / API', value:85 },
+  { label:'AI / LLM', value:80 },
+  { label:'架构设计', value:82 },
+  { label:'DevOps / 云', value:75 },
+  { label:'产品 / UX', value:70 },
+];
+
+const WORKS = [
+  { num:'01', title:'AI 简历优化工具', type:'website', status:'live', role:'全栈 · 独立完成',
+    desc:'基于 LLM 的简历分析与多轮对话式打磨平台，给出可执行的改进建议。',
+    tech:['Next.js','OpenAI','PostgreSQL','Tailwind'],
+    case:{ bg:'求职者投递后简历石沉大海，核心痛点是与岗位匹配度低、不知如何改。',
+      challenges:['简历结构复杂，需准确解析','AI 建议需具体可操作','多轮对话成本控制','首屏加载性能'],
+      solution:'Next.js 全栈 + Edge Functions 降延迟，结构化 Prompt + JSON 校验保证输出质量。',
+      points:['简历解析：结构化 Prompt + JSON Schema','AI 对话：流式输出 + 上下文管理','登录：NextAuth 轻量鉴权','部署：Vercel Edge Network'],
+      results:[{num:'500+',label:'服务用户'},{num:'35%',label:'匹配度提升'},{num:'¥0.3',label:'单次成本'}] } },
+  { num:'02', title:'电商实时数据看板', type:'app', status:'dev', role:'前端负责人',
+    desc:'实时可视化电商核心指标，支持自定义图表与告警规则配置。',
+    tech:['React','D3.js','WebSocket','Node.js'],
+    case:{ bg:'运营需要实时监控 GMV / 转化率，原有报表 T+1 无法支撑实时决策。',
+      challenges:['海量数据实时聚合','多维筛选与自定义图表','告警规则灵活配置','移动端也要可用'],
+      solution:'WebSocket 推实时数据，D3.js 渲染可交互图表，Node 做聚合与告警引擎。',
+      points:['实时推送：WebSocket + 增量更新','图表：D3.js + Canvas 混合','告警：规则引擎 + 多渠道通知','响应式：桌面看板 + 移动简版'],
+      results:[{num:'<1s',label:'数据延迟'},{num:'20+',label:'图表类型'},{num:'99.9%',label:'可用性'}] } },
+  { num:'03', title:'个人作品集网站', type:'website', status:'live', role:'全栈 · 独立完成',
+    desc:'暗黑科技风个人站，MDX 内容管理，Cover Flow 作品展示。',
+    tech:['Next.js','MDX','Tailwind','Swiper'],
+    case:{ bg:'需要一个自有网站集中展示技术深度与作品，现有平台无法承载。',
+      challenges:['视觉炫酷但不失专业','作品展示要有交互感','内容可持续更新、维护成本低','SEO 友好'],
+      solution:'Next.js + MDX 构建，Swiper 实现 Cover Flow，SSG 保证性能与 SEO。',
+      points:['视觉：暗黑科技感，双强调色','作品：Cover Flow + 联动详情','内容：MDX + git 管理','SEO：SSG + 结构化数据'],
+      results:[{num:'90+',label:'Lighthouse'},{num:'<2s',label:'加载'},{num:'100%',label:'自研'}] } },
+  { num:'04', title:'AI 代码审查助手', type:'other', status:'concept', role:'全栈 · 独立完成',
+    desc:'自动审查 PR 代码，给出优化建议与风险提示，在人工审查前先过滤常见问题。',
+    tech:['Next.js','GitHub API','LLM','TypeScript'],
+    case:{ bg:'团队代码审查质量参差，同类问题反复出现，希望用 AI 自动预处理。',
+      challenges:['理解代码上下文','建议要指向具体代码行','PR 提交 30s 内出结果','支持多语言'],
+      solution:'GitHub API 取 PR diff，LLM 分析变更，输出结构化建议映射到代码行。',
+      points:['diff 解析：GitHub API + 语法树','AI 分析：结构化 Prompt + 上下文','输出：JSON 映射代码行','集成：GitHub Action 触发'],
+      results:[{num:'30s',label:'审查时间'},{num:'80%',label:'问题覆盖'},{num:'3种',label:'语言'}] } },
+];
+
+const RECOS = [
+  { stars:5, quote:'思远是我们最靠谱的全栈，需求到他手里基本不用操心。AI 产品那波从架构到上线全是他在推，质量稳。', name:'王磊', role:'技术总监 · 某 AI 科技公司' },
+  { stars:5, quote:'跟他协作很省心，技术判断准，还能从产品角度提建议，不只是接需求。交付节奏也稳。', name:'林晓', role:'产品负责人 · 合作方' },
+  { stars:5, quote:'创业早期能找到这样端到端都能扛的人太难得了。从落地页到后台一把梭，帮我们省了大量外包成本。', name:'赵明', role:'创始人 / CEO · 某创业公司' },
+];
+
+/* ▍REPLACE 动态数据：扁平数组，kind=原创(original)/转载(repost)；cat=tech/product/ai/other
+   时间久了持续追加即可，列表自动分页（默认 20 条，滚动加载更多）*/
+const CAT_LABEL = { tech:'技术', product:'产品', ai:'AI', other:'其他' };
+const ARTICLES = [
+  { time:'22 小时前', date:'2026-08-04', kind:'repost', cat:'ai', title:'谷歌研究揭示：结构化问询与可穿戴数据是 AI 医疗诊断的关键',
+    source:'X · @kimmonismus',
+    summary:'谷歌团队通过 FitBit 对近 1.4 万名用户进行了为期 9 个月的 AI 症状检查测试。盲评中临床医生将 AI 诊断列为首选的比例达 53%，显著高于独立医生的 24%。研究核心发现并非"AI 击败医生"，而是揭示了当前消费级大模型仅凭用户输入直接回答的模式存在缺陷——诊断准确率较 AI 主导的结构化问诊下降约 27%。可穿戴设备能提前数天监测到心率上升、睡眠紊乱等生理变化。',
+    url:'#', likes:128, comments:24 },
+  { time:'22 小时前', date:'2026-08-04', kind:'original', cat:'tech', title:'我用 Next.js + MDX 重做了个人站，踩过的 6 个坑',
+    source:'我自己 · @陈思远',
+    summary:'从选型到部署的完整复盘：为什么放弃 Contentlayer 转用 next-mdx-remote、SSG 与 ISR 的取舍、Cover Flow 用 Swiper 而非手写、暗色主题防 FOUC 的方案、以及评论系统免后端选型。每一条都是真金白银的时间换来的。',
+    url:'#', likes:64, comments:12 },
+  { time:'昨天', date:'2026-08-03', kind:'repost', cat:'ai', title:'GLM-5V-Turbo 技术报告发布，迈向原生多模态智能体基础模型',
+    source:'X · 智谱 Z.ai',
+    summary:'GLM-5V-Turbo 技术报告总结了其在模型设计、多模态训练、强化学习、工具链扩展以及与智能体框架集成等方面的主要改进，使其在多模态编码、视觉工具使用和基于框架的智能体任务中表现亮眼。',
+    url:'#', likes:96, comments:18 },
+  { time:'昨天', date:'2026-08-03', kind:'original', cat:'product', title:'我对 Agent 产品化的一点理解：别把流程当产品',
+    source:'我自己 · @陈思远',
+    summary:'很多团队把"编排 N 个工具"当成产品卖点，但用户只在乎结果可不可信、能不能回退、出错了找谁。Agent 产品的护城河不在模型，在于确定性、可观测和兜底策略。这篇文章聊了三个我从 0 到 1 落地 AI 产品后的体感。',
+    url:'#', likes:88, comments:21 },
+  { time:'昨天', date:'2026-08-03', kind:'repost', cat:'tech', title:'为什么我们最终放弃了微服务，回到了单体',
+    source:'X · @danluu',
+    summary:'从实际团队规模与业务复杂度出发，论证 5 人以下团队在单体上能跑得更快：部署、调试、code review、跨服务事务、版本兼容——微服务带来的运维与协作开销远超它的收益。',
+    url:'#', likes:215, comments:46 },
+  { time:'昨天', date:'2026-08-03', kind:'repost', cat:'tech', title:'Next.js 15 稳定版发布：缓存策略彻底重构',
+    source:'Vercel Blog',
+    summary:'Next.js 15 把缓存控制权交还给开发者，App Router 默认按需缓存，Partial Pre-rendering 进入稳定。一个时代结束，另一个开始。',
+    url:'#', likes:188, comments:32 },
+  { time:'2 天前', date:'2026-08-02', kind:'repost', cat:'ai', title:'AI 协数学家：以智能体 AI 加速数学研究',
+    source:'HuggingFace Daily',
+    summary:'AI 协数学家是一个供数学家利用 AI 智能体进行开放式研究的工作平台，针对数学工作流程的探索性与迭代性，提供从构思、文献检索、计算探索到定理证明的全方位辅助。',
+    url:'#', likes:74, comments:11 },
+  { time:'2 天前', date:'2026-08-02', kind:'repost', cat:'ai', title:'Anthropic 关于 Context Engineering 的实践笔记',
+    source:'Anthropic',
+    summary:'Context Engineering ≠ Prompt Engineering。笔记系统整理了上下文窗口的预算分配、压缩策略、工具调用收敛，以及与"长尾遗忘"问题的工程范式，给出了一线可落地的实践。',
+    url:'#', likes:312, comments:67 },
+  { time:'2 天前', date:'2026-08-02', kind:'original', cat:'tech', title:'前端性能优化 5 个实战点（首屏 < 1.6s 是怎么做到的）',
+    source:'我自己 · @陈思远',
+    summary:'把首屏 LCP 从 3.4s 压到 1.6s 的全过程：图片 AVIF + 响应式 srcset、关键 CSS 内联、字体 preload 与 display=swap、路由级代码分割、以及把第三方脚本改成 requestIdleCallback 延迟加载。每个点都附了量化收益。',
+    url:'#', likes:142, comments:29 },
+  { time:'3 天前', date:'2026-08-01', kind:'repost', cat:'tech', title:'React 19 正式发布：Actions、useOptimistic 与文档重构',
+    source:'React Blog',
+    summary:'React 19 带来原生表单 Actions、useOptimistic、useActionState 等能力，服务端组件生态进一步成熟。本文梳理了从 18 升级到 19 的注意点。',
+    url:'#', likes:167, comments:38 },
+  { time:'3 天前', date:'2026-08-01', kind:'original', cat:'product', title:'求职季，我把简历站重做了一遍',
+    source:'我自己 · @陈思远',
+    summary:'作为全栈工程师，简历站就是我的第一份作品。这次重做的核心思路：用猎头视角组织信息（金字塔叙事），用 Awwwards 级交互留住人，同时严格尊重 prefers-reduced-motion。这篇文章记录了设计决策和取舍。',
+    url:'#', likes:53, comments:9 },
+  { time:'3 天前', date:'2026-08-01', kind:'repost', cat:'product', title:'Show HN：一个周末做的开源小工具复盘',
+    source:'Hacker News',
+    summary:'作者分享了一个周末项目的完整复盘：从灵感、MVP、到上线第一天 200 star 的运营心得。文末附了"别过度设计"的 5 条血泪教训。',
+    url:'#', likes:91, comments:15 },
+  { time:'4 天前', date:'2026-07-31', kind:'repost', cat:'ai', title:'LLM 应用落地的 7 个常见坑',
+    source:'X · @swyx',
+    summary:'从评测缺失、上下文污染、到成本失控，作者系统整理了把 LLM 塞进生产环境最常踩的坑，并给了对应的工程化解法。',
+    url:'#', likes:204, comments:41 },
+  { time:'4 天前', date:'2026-07-31', kind:'original', cat:'tech', title:'为什么我放弃了某状态管理库，回到 Zustand',
+    source:'我自己 · @陈思远',
+    summary:'在一个中型项目里纠结了半年状态方案，最后发现：样板代码多的方案迟早被团队嫌弃。Zustand 的极简心智模型在小团队里反而最稳。这篇是选型复盘，不是安利。',
+    url:'#', likes:76, comments:19 },
+  { time:'5 天前', date:'2026-07-30', kind:'repost', cat:'tech', title:'Tailwind CSS v4 发布：引擎重写，构建快 10 倍',
+    source:'Tailwind Blog',
+    summary:'v4 用 Rust 重写了引擎，CSS-first 配置（@theme），与浏览器原生级联对齐。本文对比了 v3 到 v4 的迁移差异。',
+    url:'#', likes:159, comments:27 },
+  { time:'5 天前', date:'2026-07-30', kind:'repost', cat:'ai', title:'GitHub Copilot Workspace 体验报告',
+    source:'GitHub',
+    summary:'从 Issue 到 PR 的端到端 Agent 工作流实测：它能理解仓库上下文、给出计划、并接受人类在每一步的纠偏。作者认为"人在回路"比"全自动"更现实。',
+    url:'#', likes:118, comments:22 },
+  { time:'6 天前', date:'2026-07-29', kind:'original', cat:'product', title:'一个 AI 简历工具从 0 到 1 的产品决策',
+    source:'我自己 · @陈思远',
+    summary:'做 AI 简历优化工具时，最难的是"建议可信度"。这篇文章讲了怎么用结构化输出 + 用户反馈闭环来建立信任，以及为什么我没做"一键改写"而是做了"多轮对话式打磨"。',
+    url:'#', likes:69, comments:14 },
+  { time:'6 天前', date:'2026-07-29', kind:'repost', cat:'tech', title:'Web 性能预算：为什么先定指标再写代码',
+    source:'web.dev',
+    summary:'性能预算不是上线后的优化，而是立项时的约束。Google 团队分享了如何用 Lighthouse CI 把预算卡进 PR 流程，从源头杜绝劣化。',
+    url:'#', likes:97, comments:13 },
+  { time:'1 周前', date:'2026-07-28', kind:'repost', cat:'ai', title:'多智能体协作：何时该拆，何时该合',
+    source:'X · @yoheinakajima',
+    summary:'作者用 BabyAGI 的实践经验，讲了多智能体系统的本质权衡：拆得越细越灵活，但通信与一致性成本指数上升。给出了按任务耦合度决策的框架。',
+    url:'#', likes:133, comments:25 },
+  { time:'1 周前', date:'2026-07-28', kind:'original', cat:'tech', title:'我搭博客系统的技术选型清单（2026 版）',
+    source:'我自己 · @陈思远',
+    summary:'内容站到底用 Astro、Next 还是纯静态？这篇给了我的决策树：要 SEO + 交互选 Next SSG，纯读选 Astro，评论用 Giscus 免后端。附带一份依赖清单。',
+    url:'#', likes:58, comments:8 },
+  { time:'1 周前', date:'2026-07-27', kind:'repost', cat:'product', title:'好的落地页，前 5 秒要回答的 3 个问题',
+    source:'X · @julian',
+    summary:'你是谁、你能帮我解决什么、为什么信你。作者用 20 个 SaaS 落地页做拆解，发现 90% 的流失发生在用户没找到这三个答案之前。',
+    url:'#', likes:176, comments:33 },
+  { time:'1 周前', date:'2026-07-27', kind:'repost', cat:'tech', title:'TypeScript 5.5 的 infer 新特性实战',
+    source:'TypeScript Blog',
+    summary:'5.5 增强了 infer 在条件类型里的推导能力，配合 satisfies 能写出更安全的类型守卫。本文给了 4 个真实业务里的例子。',
+    url:'#', likes:84, comments:10 },
+  { time:'2 周前', date:'2026-07-22', kind:'original', cat:'ai', title:'把 LLM 接进简历站之后，我学到了什么',
+    source:'我自己 · @陈思远',
+    summary:'在自己的简历站里接了 AI 助手，发现用户最常问的不是"你会什么"，而是"这个作品为什么这么做"。这篇文章聊聊对话式作品讲解的设计取舍。',
+    url:'#', likes:61, comments:7 },
+  { time:'2 周前', date:'2026-07-22', kind:'repost', cat:'tech', title:'CSS 容器查询已可放心使用',
+    source:'MDN',
+    summary:'容器查询（@container）在各主流浏览器落地，组件级响应式终于不再依赖视口宽度。本文给了迁移 card 组件到容器查询的步骤。',
+    url:'#', likes:109, comments:16 },
+  { time:'2 周前', date:'2026-07-20', kind:'repost', cat:'product', title:'创业早期，技术债要不要还？',
+    source:'X · @patio11',
+    summary:'作者观点鲜明：早期该借技术债换速度，但要在借的时候写清楚"为什么借、打算什么时候还"。否则债会变成沉默的成本。',
+    url:'#', likes:228, comments:52 },
+  { time:'3 周前', date:'2026-07-15', kind:'original', cat:'tech', title:'独立交付一个 B 端后台，我的标准模板',
+    source:'我自己 · @陈思远',
+    summary:'从权限、审计日志到批量操作，B 端后台的坑大同小异。这篇文章开源了我反复使用的脚手架模板和约定，希望能帮到同样常独立交付的同学。',
+    url:'#', likes:72, comments:11 },
+  { time:'3 周前', date:'2026-07-12', kind:'repost', cat:'ai', title:'RAG 没你想的那么简单：检索质量决定一切',
+    source:'X · @jerryjliu',
+    summary:'LlamaIndex 作者复盘了 RAG 的真实挑战：chunk 策略、混合检索、重排，每一步都在悄悄吃掉准确率。文章给了生产级 RAG 的评估清单。',
+    url:'#', likes:251, comments:58 },
+];
+/* ==================== 数据区结束 ==================== */
+
+/* ---- 3. 经历渲染 ---- */
+document.getElementById('timeline').innerHTML = EXPERIENCE.map(e=>`
+  <div class="tl-item reveal">
+    <div class="tl-head"><span class="tl-date">${e.date}</span>
+      <span class="tl-role">${e.role}<span class="arrow">@</span><span class="tl-company">${e.company}</span></span></div>
+    <p class="tl-desc">${e.desc}</p>
+    <div class="tl-tags">${e.tags.map(t=>`<span>${t}</span>`).join('')}</div>
+  </div>`).join('');
+
+/* ---- 4. 技能雷达（纯 SVG 生成）---- */
+(function(){
+  const svg=document.getElementById('radarSvg'); const cx=160,cy=160,R=120; const n=RADAR.length;
+  const ang=i=>-Math.PI/2 + i*2*Math.PI/n;
+  const pt=(i,r)=>[cx+r*Math.cos(ang(i)), cy+r*Math.sin(ang(i))];
+  let s='';
+  [0.25,0.5,0.75,1].forEach(f=>{
+    let p=RADAR.map((_,i)=>pt(i,R*f).join(',')).join(' ');
+    s+=`<polygon class="radar-grid" points="${p}"/>`;
+  });
+  RADAR.forEach((d,i)=>{
+    const [x,y]=pt(i,R); s+=`<line class="radar-axis" x1="${cx}" y1="${cy}" x2="${x}" y2="${y}"/>`;
+    const [lx,ly]=pt(i,R+24);
+    const anchor = Math.abs(lx-cx)<6?'middle':(lx>cx?'start':'end');
+    s+=`<text class="radar-label" x="${lx}" y="${ly+4}" text-anchor="${anchor}">${d.label}</text>`;
+    s+=`<text class="radar-val" x="${lx}" y="${ly+18}" text-anchor="${anchor}">${d.value}</text>`;
+  });
+  const dp=RADAR.map((d,i)=>pt(i,R*d.value/100).join(',')).join(' ');
+  s+=`<polygon class="radar-area" id="radarArea" points="${dp}"/>`;
+  RADAR.forEach((d,i)=>{const [x,y]=pt(i,R*d.value/100); s+=`<circle class="radar-dot" cx="${x}" cy="${y}" r="3.5"/>`;});
+  svg.innerHTML=s;
+  document.getElementById('radarLegend').innerHTML = RADAR.map(d=>`
+    <div class="leg-row"><span class="leg-name">${d.label}</span>
+      <span class="leg-bar"><i style="--w:${d.value}%"></i></span>
+      <span class="leg-val">${d.value}</span></div>`).join('');
+})();
+
+/* ---- 5. 项目 Cover Flow ---- */
+const statusMap={live:{t:'已上线',c:'badge-live'},dev:{t:'开发中',c:'badge-dev'},concept:{t:'概念 demo',c:'badge-concept'}};
+const typeMap={website:'website',app:'app',design:'design',other:'other'};
+document.getElementById('swiperWrapper').innerHTML = WORKS.map((w,i)=>{
+  const st=statusMap[w.status];
+  return `<div class="swiper-slide" data-index="${i}"><div class="work-info"><div class="work-badges"><span class="badge ${st.c}">● ${st.t}</span><span class="badge badge-type">${typeMap[w.type]}</span><span class="badge badge-num">No.${w.num}</span></div>
+    <h3 class="work-title">${w.title}</h3><p class="work-desc">${w.desc}</p>
+    <div class="work-tech">${w.tech.map(t=>`<span>${t}</span>`).join(' · ')}</div></div></div>`;
+}).join('');
+
+let curIdx=0;
+function updateDetail(i){
+  const w=WORKS[i], st=statusMap[w.status], card=document.getElementById('detailCard'), exp=document.getElementById('caseExpand');
+  card.classList.add('switching');
+  setTimeout(()=>{
+    document.getElementById('detailPreviewText').textContent=`[ ${w.title} · 预览 / 截图 ]`;
+    document.getElementById('detailBadges').innerHTML=`<span class="badge ${st.c}">● ${st.t}</span><span class="badge badge-type">${typeMap[w.type]}</span>`;
+    document.getElementById('detailTitle').textContent=w.title;
+    document.getElementById('detailDesc').textContent=w.desc;
+    document.getElementById('detailRole').textContent=`// ${w.role}`;
+    document.getElementById('detailTech').innerHTML=w.tech.map(t=>`<span>${t}</span>`).join('');
+    let acts=''; if(w.status==='live') acts+=`<button class="btn btn-primary">▶ 在线预览</button>`;
+    acts+=`<button class="btn btn-ghost">↗ 访问原站</button><button class="btn btn-ghost">↗ 查看代码</button>`;
+    acts+=`<button class="btn btn-ghost" onclick="toggleCase()">${exp.classList.contains('open')?'收起案例 ↑':'查看完整案例 ↓'}</button>`;
+    document.getElementById('detailActions').innerHTML=acts;
+    const c=w.case;
+    document.getElementById('caseContent').innerHTML=
+      `<div class="case-block"><div class="case-label">// 01 背景</div><h3 class="case-h">为什么做</h3><p>${c.bg}</p></div>
+       <div class="case-block"><div class="case-label">// 02 挑战</div><h3 class="case-h">要解决什么</h3><ul>${c.challenges.map(x=>`<li>${x}</li>`).join('')}</ul></div>
+       <div class="case-block"><div class="case-label">// 03 方案</div><h3 class="case-h">怎么做的</h3><p>${c.solution}</p><ul>${c.points.map(x=>`<li>${x}</li>`).join('')}</ul></div>
+       <div class="case-block"><div class="case-label">// 04 成果</div><h3 class="case-h">做出什么效果</h3><div class="case-results">${c.results.map(r=>`<div class="case-result"><div class="case-result-num">${r.num}</div><div class="case-result-label">${r.label}</div></div>`).join('')}</div></div>`;
+    card.classList.remove('switching');
+  },220);
+}
+function toggleCase(){const e=document.getElementById('caseExpand');e.classList.toggle('open');updateDetail(curIdx);}
+
+const swiper=new Swiper('.worksSwiper',{
+  effect:'coverflow', grabCursor:true, centeredSlides:true, slidesPerView:'auto', loop:false, speed:600,
+  coverflowEffect:{rotate:22, stretch:0, depth:220, modifier:1, slideShadows:false},
+  navigation:{nextEl:'.works-wrap .swiper-button-next', prevEl:'.works-wrap .swiper-button-prev'},
+  pagination:{el:'.works-wrap .swiper-pagination', clickable:true}, keyboard:{enabled:true}, mousewheel:{forceToAxis:true},
+  on:{ slideChange(){ curIdx=this.activeIndex; updateDetail(curIdx); document.getElementById('caseExpand').classList.remove('open'); } }
+});
+document.querySelectorAll('.swiper-slide').forEach((s,i)=>s.addEventListener('click',()=>swiper.slideTo(i)));
+updateDetail(0);
+
+/* ---- 6. 动态（首页引导卡 + 整页视图）---- */
+document.getElementById('articlesLeadNum').textContent=ARTICLES.length;
+
+const PAGE_SIZE=20;
+let curFilter='all', rendered=0, loadObserver=null;
+
+function filteredArticles(){
+  if(curFilter==='all') return ARTICLES;
+  if(curFilter==='original'||curFilter==='repost') return ARTICLES.filter(a=>a.kind===curFilter);
+  return ARTICLES.filter(a=>a.cat===curFilter);
+}
+function articleCardHTML(a,idx){
+  const kindBadge = a.kind==='original'
+    ? `<span class="a-badge a-badge-original">原创</span>`
+    : `<span class="a-badge a-badge-repost">转载</span>`;
+  const catBadge = `<span class="a-badge a-badge-cat">${CAT_LABEL[a.cat]}</span>`;
+  return `<div class="article-card">
+    <div class="article-num">${String(idx+1).padStart(2,'0')}</div>
+    <div class="article-body">
+      <div class="article-head">
+        <h3 class="article-title">${a.title}</h3>
+        <div class="article-badges">${kindBadge}${catBadge}</div>
+      </div>
+      <p class="article-summary">${a.summary}</p>
+      <div class="article-foot">
+        <a href="${a.url}" target="_blank" rel="noopener" class="article-link">阅读原文 ↗</a>
+        <div class="article-actions">
+          <button class="act-btn like-btn"><svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg><span class="like-count">${a.likes}</span></button>
+          <button class="act-btn"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span>${a.comments}</span></button>
+          <button class="act-btn"><svg viewBox="0 0 24 24"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></button>
+        </div>
+      </div>
+    </div>
+  </div>`;
+}
+function renderArticles(reset){
+  const list=filteredArticles();
+  if(reset){ rendered=0; document.getElementById('articlesList').innerHTML=''; }
+  document.getElementById('articlesCount').textContent=list.length;
+  const endEl=document.getElementById('articlesEnd');
+  if(list.length===0){
+    if(rendered===0) document.getElementById('articlesList').innerHTML=`<div class="articles-empty">这个分类下还没有内容</div>`;
+    endEl.style.display='none';
+    return;
+  }
+  const slice=list.slice(rendered, rendered+PAGE_SIZE);
+  document.getElementById('articlesList').insertAdjacentHTML('beforeend', slice.map((a,i)=>articleCardHTML(a,rendered+i)).join(''));
+  rendered+=slice.length;
+  bindLikeButtons();
+  if(loadObserver) loadObserver.disconnect();
+  if(rendered<list.length){
+    endEl.style.display='none';
+    loadObserver=new IntersectionObserver((es)=>{
+      if(es[0].isIntersecting) renderArticles(false);
+    },{threshold:0.1});
+    loadObserver.observe(document.getElementById('articlesSentinel'));
+  }else{
+    endEl.style.display='block';
+    document.getElementById('articlesTotal').textContent=list.length;
+  }
+}
+function bindLikeButtons(){
+  document.querySelectorAll('#articlesList .like-btn').forEach(btn=>{
+    if(btn.dataset.bound) return; btn.dataset.bound='1';
+    btn.addEventListener('click',()=>{
+      const c=btn.querySelector('.like-count'); let n=+c.textContent;
+      if(btn.classList.toggle('liked')) n++; else n--;
+      c.textContent=n;
+    });
+  });
+}
+/* ---- 视图切换：首页 / 动态（导航栏常驻，点击页签切换，无需 X 关闭）---- */
+function switchView(v){
+  // 联系我们：直接打开联系弹窗
+  if(v==='contact'){ openContact(); setNavActive('contact'); return; }
+  const home=document.getElementById('viewHome'), art=document.getElementById('viewArticles');
+  const sections={experience:'#experience',skills:'#skills',works:'#works',reco:'#reco'};
+  if(v==='articles'){
+    home.classList.add('hidden'); art.classList.remove('hidden');
+    setNavActive('articles');
+    window.scrollTo({top:0,behavior:reduceMotion?'auto':'smooth'});
+    renderArticles(true);
+  }else{
+    art.classList.add('hidden'); home.classList.remove('hidden');
+    if(v==='home'){ window.scrollTo({top:0,behavior:reduceMotion?'auto':'smooth'}); setNavActive('home'); }
+    else{
+      setNavActive(v);
+      const sel=sections[v];
+      if(sel) setTimeout(()=>{ const el=document.querySelector(sel); if(el) el.scrollIntoView({behavior:reduceMotion?'auto':'smooth',block:'start'}); },40);
+    }
+  }
+}
+function setNavActive(name){
+  document.querySelectorAll('.nav-links a').forEach(a=>a.classList.toggle('active', a.dataset.nav===name));
+}
+document.querySelector('.nav-links').addEventListener('click',(e)=>{
+  const a=e.target.closest('a'); if(!a) return;
+  e.preventDefault();
+  switchView(a.dataset.nav);
+});
+
+/* ---- 7. 推荐评价 ---- */
+document.getElementById('recoGrid').innerHTML = RECOS.map(r=>`
+  <div class="reco reveal"><div class="reco-stars">${'★'.repeat(r.stars)}</div>
+    <p class="reco-quote">${r.quote}</p>
+    <div class="reco-author"><div class="reco-avatar">${r.name[0]}</div>
+      <div><div class="reco-name">${r.name}</div><div class="reco-role">${r.role}</div></div></div></div>`).join('');
+
+/* ---- 联系弹窗 ---- */
+function openContact(){ document.getElementById('contactModal').classList.add('open'); document.body.style.overflow='hidden'; }
+function closeContact(){
+  document.getElementById('contactModal').classList.remove('open');
+  document.body.style.overflow='';
+}
+function submitContact(e){
+  e.preventDefault();
+  const name=document.getElementById('cName').value.trim();
+  const email=document.getElementById('cEmail').value.trim();
+  const phone=document.getElementById('cPhone').value.trim();
+  if(!name){ alert('填一下姓名吧'); return true; }
+  if(!email && !phone){ alert('至少留一个邮箱或电话，方便我回复你'); return true; }
+  document.getElementById('contactForm').style.display='none';
+  document.getElementById('contactSent').classList.add('show');
+  return false;
+}
+document.addEventListener('keydown',(e)=>{
+  if(e.key==='Escape'){ closeContact(); }
+});
+
+/* ---- 滚动进度 / 导航 / 浮动按钮 ---- */
+const prog=document.querySelector('.scroll-progress'), nav=document.getElementById('nav'), fabMail=document.getElementById('fabMail');
+window.addEventListener('scroll',()=>{
+  const h=document.documentElement; const p=(h.scrollTop/(h.scrollHeight-h.clientHeight))*100;
+  prog.style.width=p+'%'; nav.classList.toggle('scrolled',h.scrollTop>20);
+  fabMail.classList.toggle('show',h.scrollTop>80);
+},{passive:true});
+
+/* ---- 进入动画 + 数字滚动 + 雷达展开（IntersectionObserver）---- */
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const io=new IntersectionObserver((entries)=>{
+  entries.forEach(en=>{
+    if(!en.isIntersecting) return;
+    const el=en.target; el.classList.add('in-view');
+    if(el.id==='radarSvg'){ const a=document.getElementById('radarArea'); if(a) a.classList.add('in-view');
+      document.querySelectorAll('.leg-bar i').forEach(b=>b.style.width=b.style.getPropertyValue('--w')); }
+    el.querySelectorAll && el.querySelectorAll('[data-count]').forEach(runCount);
+    if(el.hasAttribute && el.hasAttribute('data-count')) runCount(el);
+    io.unobserve(el);
+  });
+},{threshold:0.2});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+io.observe(document.getElementById('radarSvg'));
+
+function runCount(el){
+  if(reduceMotion){ el.textContent=el.dataset.count+(el.dataset.suffix||''); return; }
+  const target=+el.dataset.count, suf=el.dataset.suffix||'', dur=1100, t0=performance.now();
+  function step(t){ const k=Math.min(1,(t-t0)/dur); const v=Math.floor((1-Math.pow(1-k,3))*target);
+    el.textContent=v+suf; if(k<1) requestAnimationFrame(step); }
+  requestAnimationFrame(step);
+}
+</script>
+</body>
+</html>

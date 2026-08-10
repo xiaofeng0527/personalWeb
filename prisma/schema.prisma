@@ -1,0 +1,134 @@
+// Prisma schema · 个人网站（动态站）
+// 参考: docs/01-需求与设计/技术架构设计.md §14.3
+// 开发: SQLite 文件; 生产: Turso (libSQL), 改 provider/url 即可。
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+// 管理员账号（当前仅单账号, bcrypt 哈希存库）
+model Admin {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  password  String // bcrypt 哈希, 不返回前端
+  name      String?
+  createdAt DateTime @default(now())
+}
+
+// 项目 / 作品
+model Work {
+  id         String   @id @default(cuid())
+  title      String
+  slug       String   @unique
+  description String
+  role       String // 我的角色
+  status     String   @default("live") // live / development / concept
+  type       String   @default("website") // website / app / design / other
+  tech       String? // 技术栈(JSON 数组字符串; SQLite 不支持标量列表 String[])
+  cover      String?
+  url        String?
+  repo       String?
+  sortOrder  Int      @default(0)
+  visible    Boolean  @default(true)
+  caseJson   String? // 案例研究结构化 JSON
+  deletedAt  DateTime?
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+}
+
+// 技能
+model Skill {
+  id        String   @id @default(cuid())
+  name      String
+  category  String   @default("frontend") // frontend / backend / ai / tool
+  level     Int      @default(3) // 1-5
+  sortOrder Int      @default(0)
+  deletedAt DateTime?
+}
+
+// 个人资料（单行）
+model Profile {
+  id              String @id @default(cuid())
+  heroTitle       String
+  heroSubtitle    String
+  heroStatus      String
+  bio             String
+  experiencesJson String // 经历时间轴 JSON
+  radarJson       String // 能力雷达 JSON
+  contactsJson    String // 联系方式 JSON
+  statsJson       String? // 核心数据看板 JSON [{label, value, suffix}]
+  updatedAt       DateTime @updatedAt
+}
+
+// 动态（原创 / 转载）
+model Article {
+  id         String   @id @default(cuid())
+  title      String
+  source     String
+  sourceUrl  String?
+  summary    String
+  content    String   @default("") // markdown
+  likes      Int      @default(0) // 点赞数(展示用, 非交互)
+  kind       String   @default("original") // original / repost
+  category   String   @default("tech") // tech / product / ai / other
+  publishedAt DateTime
+  visible    Boolean  @default(true)
+  deletedAt  DateTime?
+  createdAt  DateTime @default(now())
+  comments   Comment[]
+}
+
+// 评价 / 推荐语
+model Review {
+  id        String   @id @default(cuid())
+  author    String
+  role      String
+  company   String?
+  stars     Int      @default(5) // 1-5
+  content   String
+  avatar    String?
+  visible   Boolean  @default(true)
+  deletedAt DateTime?
+  createdAt DateTime @default(now())
+}
+
+// 评论（自建, 审核流）
+model Comment {
+  id        String   @id @default(cuid())
+  articleId String? // 关联动态(可选)
+  article   Article? @relation(fields: [articleId], references: [id])
+  author    String
+  email     String
+  content   String
+  status    String   @default("pending") // pending / approved / spam
+  deletedAt DateTime?
+  createdAt DateTime @default(now())
+}
+
+// 联系消息（联系弹窗提交落库, 后台 MVP-4 可查看）
+model ContactMessage {
+  id        String   @id @default(cuid())
+  name      String
+  email     String
+  phone     String?
+  message   String
+  read      Boolean  @default(false)
+  deletedAt DateTime?
+  createdAt DateTime @default(now())
+}
+
+// 审计日志
+model AuditLog {
+  id        String   @id @default(cuid())
+  adminId   String
+  action    String // create / update / delete
+  target    String // 表名 + id
+  before    String? // JSON
+  after     String? // JSON
+  createdAt DateTime @default(now())
+}
