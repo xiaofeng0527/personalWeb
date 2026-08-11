@@ -70,27 +70,46 @@ a {
   position: absolute;
   inset: -20%;
   background:
-    radial-gradient(40% 35% at 20% 25%, color-mix(in srgb, var(--primary) 22%, transparent), transparent 70%),
-    radial-gradient(38% 32% at 82% 18%, color-mix(in srgb, var(--primary-2) 22%, transparent), transparent 70%),
-    radial-gradient(45% 40% at 60% 85%, color-mix(in srgb, var(--primary) 14%, transparent), transparent 70%),
-    radial-gradient(40% 35% at 15% 80%, color-mix(in srgb, var(--primary-2) 14%, transparent), transparent 70%);
-  filter: blur(40px);
+    radial-gradient(42% 38% at 18% 22%, color-mix(in srgb, var(--primary) 30%, transparent), transparent 70%),
+    radial-gradient(40% 34% at 84% 16%, color-mix(in srgb, var(--primary-2) 28%, transparent), transparent 70%),
+    radial-gradient(48% 42% at 62% 88%, color-mix(in srgb, var(--primary) 20%, transparent), transparent 70%),
+    radial-gradient(42% 36% at 12% 82%, color-mix(in srgb, var(--primary-2) 18%, transparent), transparent 70%);
+  filter: blur(46px);
   animation: drift 22s ease-in-out infinite alternate;
+}
+/* 第二层极光:screen 混合 + 更慢的漂移,叠加出更鲜活的辉光与纵深感 */
+.aurora::after {
+  content: "";
+  position: absolute;
+  inset: -25%;
+  background:
+    radial-gradient(36% 30% at 74% 52%, color-mix(in srgb, var(--primary-2) 18%, transparent), transparent 72%),
+    radial-gradient(30% 26% at 28% 62%, color-mix(in srgb, var(--primary) 16%, transparent), transparent 72%),
+    radial-gradient(26% 22% at 50% 38%, color-mix(in srgb, var(--primary-2) 12%, transparent), transparent 74%);
+  filter: blur(60px);
+  mix-blend-mode: screen;
+  opacity: 0.85;
+  animation: drift2 34s ease-in-out infinite alternate;
 }
 .aurora-grid {
   position: absolute;
   inset: 0;
   background-image:
-    linear-gradient(color-mix(in srgb, var(--primary) 4%, transparent) 1px, transparent 1px),
-    linear-gradient(90deg, color-mix(in srgb, var(--primary) 4%, transparent) 1px, transparent 1px);
+    linear-gradient(color-mix(in srgb, var(--primary) 5%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in srgb, var(--primary) 5%, transparent) 1px, transparent 1px);
   background-size: 64px 64px;
   mask-image: radial-gradient(ellipse 80% 60% at 50% 30%, #000 10%, transparent 75%);
-  opacity: 0.5;
+  opacity: 0.6;
 }
 @keyframes drift {
   0% { transform: translate3d(0, 0, 0) scale(1); }
   50% { transform: translate3d(3%, -2%, 0) scale(1.08); }
   100% { transform: translate3d(-2%, 2%, 0) scale(1.03); }
+}
+@keyframes drift2 {
+  0% { transform: translate3d(0, 0, 0) scale(1.06); }
+  50% { transform: translate3d(-4%, 3%, 0) scale(1.14); }
+  100% { transform: translate3d(3%, -2%, 0) scale(1); }
 }
 
 /* 内容容器（保留 .container 兼容，新增 .wrap 用于展示层） */
@@ -263,7 +282,7 @@ a {
 }
 
 /* ===================== 通用区块 ===================== */
-.section { padding: clamp(72px, 11vw, 130px) 0; position: relative; z-index: 2; }
+.section { padding: clamp(80px, 9vw, 110px) 0; position: relative; z-index: 2; }
 .sec-index {
   font-family: var(--font-mono);
   font-size: 12px;
@@ -279,7 +298,7 @@ a {
   line-height: 1.1;
 }
 .sec-desc { color: var(--text-secondary); font-size: 15px; max-width: 520px; }
-.sec-head { margin-bottom: clamp(36px, 6vw, 56px); }
+.sec-head { margin-bottom: clamp(32px, 5vw, 48px); }
 
 /* ===================== 进入动画 ===================== */
 .reveal {
