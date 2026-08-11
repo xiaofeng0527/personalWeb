@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import SiteChrome from "@/components/layout/SiteChrome";
+import CinematicFX from "@/components/layout/CinematicFX";
 
 export const metadata: Metadata = {
   title: "陈思远 · 全栈开发工程师",
@@ -26,7 +27,10 @@ export default function RootLayout({
         <div className="aurora">
           <div className="aurora-grid" />
         </div>
+        <div className="letterbox top" />
+        <div className="letterbox bottom" />
         <SiteChrome>{children}</SiteChrome>
+        <CinematicFX />
       </body>
     </html>
   );

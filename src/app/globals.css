@@ -1276,3 +1276,160 @@ a {
   .adm-grid-2, .adm-grid-3 { grid-template-columns: 1fr; }
   .adm-skill-groups { grid-template-columns: 1fr; }
 }
+
+/* ===================== 电影质感特效层 ===================== */
+/* 滚动浮现：默认不隐藏，仅在 JS 可用 (html.js-ready) 时预隐藏，避免无 JS 白屏 */
+html.js-ready .reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+html.js-ready .reveal.in-view { opacity: 1; transform: none; }
+html.js-ready .reveal.d1 { transition-delay: 0.06s; }
+html.js-ready .reveal.d2 { transition-delay: 0.14s; }
+html.js-ready .reveal.d3 { transition-delay: 0.22s; }
+html.js-ready .reveal.d4 { transition-delay: 0.30s; }
+
+/* 光标跟随暖金光晕（screen 混合，像影棚打光扫过页面） */
+.cursor-glow {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 480px;
+  height: 480px;
+  margin: -240px 0 0 -240px;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 60;
+  opacity: 0;
+  transform: translate3d(var(--gx, -1000px), var(--gy, -1000px), 0);
+  background: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--primary) 18%, transparent),
+    transparent 62%
+  );
+  mix-blend-mode: screen;
+  filter: blur(10px);
+  transition: opacity 0.45s ease;
+}
+
+/* 电影黑边 Letterbox：顶部/底部渐隐黑边 + 暖金细线，强化画幅感 */
+.letterbox {
+  position: fixed;
+  left: 0;
+  right: 0;
+  height: 56px;
+  z-index: 95;
+  pointer-events: none;
+}
+.letterbox.top {
+  top: 0;
+  background: linear-gradient(var(--bg-primary) 28%, transparent);
+}
+.letterbox.bottom {
+  bottom: 0;
+  background: linear-gradient(transparent, var(--bg-primary) 72%);
+}
+.letterbox.top::after,
+.letterbox.bottom::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    color-mix(in srgb, var(--primary) 55%, transparent) 50%,
+    transparent
+  );
+  opacity: 0.55;
+}
+.letterbox.top::after { bottom: 0; }
+.letterbox.bottom::after { top: 0; }
+
+/* 卡牌斜向扫光 shimmer（hover 时高光扫过） */
+.stat,
+.reco {
+  position: relative;
+  overflow: hidden;
+}
+.stat::after,
+.reco::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(
+    100deg,
+    transparent,
+    color-mix(in srgb, var(--primary) 22%, transparent),
+    transparent
+  );
+  transform: skewX(-18deg);
+  opacity: 0;
+  pointer-events: none;
+  transition: left 0.7s ease, opacity 0.3s ease;
+}
+.stat:hover::after,
+.reco:hover::after {
+  left: 130%;
+  opacity: 1;
+}
+
+/* Cover Flow 卡片 hover 暖金高光扫过 */
+.work-card-inner { position: relative; }
+.work-card-inner::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-lg);
+  background: linear-gradient(
+    105deg,
+    transparent 32%,
+    color-mix(in srgb, var(--primary) 20%, transparent) 50%,
+    transparent 68%
+  );
+  mix-blend-mode: screen;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.35s ease;
+}
+.work-card-inner:hover::after { opacity: 1; }
+
+/* 按钮流光（持续微光扫过，强化“可点”的影院按钮感） */
+.btn-primary { position: relative; overflow: hidden; }
+.btn-primary::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -60%;
+  width: 40%;
+  height: 100%;
+  background: linear-gradient(
+    100deg,
+    transparent,
+    rgba(255, 255, 255, 0.42),
+    transparent
+  );
+  transform: skewX(-20deg);
+  animation: btnShine 3.4s ease-in-out infinite;
+  pointer-events: none;
+}
+@keyframes btnShine {
+  0%, 100% { left: -60%; }
+  50% { left: 120%; }
+}
+
+/* 无障碍：尊重 reduce-motion，关闭所有特效且保证内容可见 */
+@media (prefers-reduced-motion: reduce) {
+  html.js-ready .reveal { opacity: 1 !important; transform: none !important; }
+  .cursor-glow { display: none !important; }
+  .letterbox { display: none !important; }
+  .btn-primary::after { animation: none !important; display: none !important; }
+  .stat::after, .reco::after, .work-card-inner::after { display: none !important; }
+}
