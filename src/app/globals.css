@@ -565,18 +565,18 @@ a {
 /* ===================== 5. 项目精选（Cover Flow）===================== */
 .works-header { display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 16px; margin-bottom: 8px; }
 .works-hint { font-family: var(--font-mono); font-size: 12px; color: var(--text-tertiary); }
-.works-wrap { position: relative; padding: 24px 0 56px; width: 100vw; margin-left: calc(50% - 50vw); }
-.swiper { width: 100%; height: 520px; overflow: hidden; position: relative; perspective: 1200px; }
-.swiper-wrapper { align-items: center; height: 100%; }
+.works-wrap { position: relative; padding: 8px 0 28px; width: 100vw; margin-left: calc(50% - 50vw); }
+.swiper { width: 100%; height: 480px; overflow: hidden; position: relative; perspective: 1200px; }
+.swiper-wrapper { align-items: flex-start; height: 100%; padding-top: 10px; }
 .swiper-slide {
   width: auto;
   flex-shrink: 0;
   height: auto;
-  max-height: 480px;
+  max-height: 420px;
   background: var(--bg-secondary);
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
-  overflow: hidden;
+  overflow: visible;
   transition: border-color .4s, box-shadow .4s;
   cursor: pointer;
 }
@@ -593,26 +593,105 @@ a {
   margin: 0 auto;
   transform-origin: center center;
   transition: opacity .4s ease, transform .4s ease, filter .4s ease;
-  opacity: 0.78;
-  transform: scale(0.88);
-  filter: blur(0.4px) brightness(0.88) saturate(0.92);
+  opacity: 0.7;
+  transform: scale(0.84);
+  filter: blur(0.6px) brightness(0.82) saturate(0.9);
+  /* 给倒影预留空间, 内层和外层都要 visible */
+  overflow: visible;
 }
 .swiper-slide-active .work-card-inner {
   opacity: 1;
-  transform: scale(1);
-  filter: blur(0) brightness(1.05) saturate(1.05);
-  box-shadow: 0 30px 80px color-mix(in srgb, var(--primary) 30%, transparent);
+  transform: scale(1.02);
+  filter: blur(0) brightness(1.06) saturate(1.08);
+  box-shadow:
+    0 30px 80px color-mix(in srgb, var(--primary) 30%, transparent),
+    0 0 0 1px color-mix(in srgb, var(--primary) 35%, transparent) inset;
+  /* 呼吸光晕：让 active 卡像被聚光灯打着 */
+  animation: cardPulse 3.6s ease-in-out infinite;
+}
+@keyframes cardPulse {
+  0%, 100% {
+    box-shadow:
+      0 30px 80px color-mix(in srgb, var(--primary) 30%, transparent),
+      0 0 0 1px color-mix(in srgb, var(--primary) 35%, transparent) inset;
+  }
+  50% {
+    box-shadow:
+      0 38px 100px color-mix(in srgb, var(--primary) 50%, transparent),
+      0 0 0 1px color-mix(in srgb, var(--primary) 60%, transparent) inset;
+  }
+}
+/* 倒影：iTunes Cover Flow 标志性视觉, 仅 active 卡显示 */
+.swiper-slide-active .work-card-inner {
+  -webkit-box-reflect: below 3px linear-gradient(
+    to bottom,
+    transparent 4%,
+    color-mix(in srgb, var(--primary) 28%, transparent) 14%,
+    color-mix(in srgb, var(--primary) 14%, transparent) 26%,
+    transparent 38%
+  );
+}
+/* 下方暖光晕：让 active 卡像站在聚光灯下, 补强 webkit-box-reflect 在 swiper overflow 下的裁切 */
+.swiper-slide-active .work-card-inner::before {
+  content: "";
+  position: absolute;
+  left: 6%;
+  right: 6%;
+  top: 100%;
+  height: 70px;
+  margin-top: 4px;
+  background: linear-gradient(
+    to bottom,
+    color-mix(in srgb, var(--primary) 32%, transparent) 0%,
+    color-mix(in srgb, var(--primary) 12%, transparent) 35%,
+    transparent 100%
+  );
+  filter: blur(12px);
+  border-radius: 50%;
+  opacity: 0.75;
+  pointer-events: none;
+  z-index: -1;
 }
 .work-card-inner:hover {
   box-shadow: 0 26px 72px color-mix(in srgb, var(--primary-2) 30%, transparent);
 }
 .work-cover {
   aspect-ratio: 16/10;
-  background: linear-gradient(135deg, color-mix(in srgb, var(--primary) 8%, transparent), color-mix(in srgb, var(--primary-2) 8%, transparent)), var(--bg-tertiary);
+  background:
+    radial-gradient(ellipse 90% 60% at 50% 0%, color-mix(in srgb, var(--primary) 18%, transparent), transparent 65%),
+    radial-gradient(ellipse 100% 130% at 50% 110%, color-mix(in srgb, var(--bg-primary) 90%, transparent), transparent 55%),
+    linear-gradient(135deg, color-mix(in srgb, var(--primary) 8%, transparent), color-mix(in srgb, var(--primary-2) 8%, transparent)),
+    var(--bg-tertiary);
   display: flex;
   align-items: center;
   justify-content: center;
   position: relative;
+  overflow: hidden;
+}
+/* 顶部暖金细线：电影海报封面顶光 */
+.work-cover::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    color-mix(in srgb, var(--primary) 60%, transparent) 50%,
+    transparent
+  );
+  opacity: 0.6;
+}
+/* 胶片噪点纹理（封面专属,比全局更细腻） */
+.work-cover::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 180px 180px;
+  opacity: 0.06;
+  mix-blend-mode: overlay;
+  pointer-events: none;
 }
 .work-cover-num {
   position: absolute;
