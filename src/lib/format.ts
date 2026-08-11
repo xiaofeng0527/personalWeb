@@ -29,6 +29,14 @@ export const STATUS_MAP: Record<string, string> = {
   concept: "构思中",
 };
 
+// 项目类型: 规范值 → 中文标签
+export const TYPE_LABEL: Record<string, string> = {
+  website: "网站",
+  app: "应用",
+  design: "设计",
+  other: "其他",
+};
+
 // 动态分类: 规范值 → 中文标签
 export const CATEGORY_LABEL: Record<string, string> = {
   tech: "技术",

@@ -2,12 +2,11 @@
 
 import { useRef, useState } from "react";
 import { Swiper, SwiperSlide } from "swiper/react";
-import { EffectCoverflow, Navigation } from "swiper/modules";
+import { EffectCoverflow } from "swiper/modules";
 import type { Swiper as SwiperClass } from "swiper";
 import "swiper/css";
 import "swiper/css/effect-coverflow";
-import "swiper/css/navigation";
-import { STATUS_MAP, numBadge } from "@/lib/format";
+import { STATUS_MAP, TYPE_LABEL, numBadge } from "@/lib/format";
 
 interface WorkDTO {
   id: string;
@@ -36,6 +35,13 @@ const STATUS_BADGE: Record<string, string> = {
   concept: "badge-concept",
 };
 
+const TYPE_EN: Record<string, string> = {
+  web: "Website",
+  mini: "Mini Program",
+  tool: "Tool",
+  app: "App",
+};
+
 export default function WorksCoverFlow({ works }: { works: WorkDTO[] }) {
   const swiperRef = useRef<SwiperClass | null>(null);
   const [active, setActive] = useState(0);
@@ -52,7 +58,7 @@ export default function WorksCoverFlow({ works }: { works: WorkDTO[] }) {
   return (
     <div className="works-wrap">
       <Swiper
-        modules={[EffectCoverflow, Navigation]}
+        modules={[EffectCoverflow]}
         effect="coverflow"
         grabCursor
         centeredSlides
@@ -73,7 +79,7 @@ export default function WorksCoverFlow({ works }: { works: WorkDTO[] }) {
           modifier: 1,
           slideShadows: true,
         }}
-        navigation
+        navigation={false}
         onSwiper={(s) => {
           swiperRef.current = s;
           // loop + initialSlide 在初始化时 realIndex 可能暂时错位,
@@ -103,22 +109,32 @@ export default function WorksCoverFlow({ works }: { works: WorkDTO[] }) {
           <SwiperSlide key={`${wk.id}-${i}`}>
             <div className="work-card-inner" onClick={() => swiperRef.current?.slideToLoop(realIdx)}>
               <div className="work-cover">
-                <span className="work-cover-num">{numBadge(realIdx)}</span>
-                <span className="work-cover-text">{wk.title}</span>
-              </div>
-              <div className="work-info">
-                <div className="work-badges">
-                  <span className={`badge ${STATUS_BADGE[wk.status] || "badge-concept"}`}>
-                    {STATUS_MAP[wk.status] || wk.status}
-                  </span>
-                  <span className="badge badge-type">{wk.type}</span>
-                </div>
-                <div className="work-title">{wk.title}</div>
-                <div className="work-desc">{wk.description}</div>
-                <div className="work-tech">
-                  {wk.tech.map((t) => (
-                    <span key={t}>{t}</span>
-                  ))}
+                <span className="work-corner tl" />
+                <span className="work-corner tr" />
+                <span className="work-corner bl" />
+                <span className="work-corner br" />
+                <div className="work-cover-inner">
+                  <div className="work-top">
+                    <div className="work-top-left">
+                      <span className="work-dot" />
+                      <span className="work-num">PROJECT · {numBadge(realIdx)}</span>
+                    </div>
+                    <span className="work-type">{TYPE_LABEL[wk.type] || wk.type}</span>
+                  </div>
+                  <div className="work-eyebrow"><span className="work-bar" />2026 · {(STATUS_MAP[wk.status] || wk.status)}</div>
+                  <div className="work-title">{wk.title}</div>
+                  <div className="work-title-en">{TYPE_EN[wk.type] || "Selected Work"}</div>
+                  <div className="work-divider"><span className="work-line" /><span className="work-diamond" /><span className="work-line" /></div>
+                  <div className="work-sub">{wk.description}</div>
+                  <div className="work-stack">
+                    {(wk.tech || []).slice(0, 3).map((t) => (
+                      <span key={t}>{t}</span>
+                    ))}
+                  </div>
+                  <div className="work-footer">
+                    <span className="work-roman">MMXXVI</span>
+                    <span className="work-go">查看详情 <span className="work-arrow">→</span></span>
+                  </div>
                 </div>
               </div>
             </div>
@@ -127,16 +143,24 @@ export default function WorksCoverFlow({ works }: { works: WorkDTO[] }) {
         })}
       </Swiper>
 
-      {/* 左右箭头由 Swiper Navigation 模块在 .swiper 容器内自动创建并居中定位 */}
-      <div className="sw-dots">
-        {works.map((_, i) => (
-          <span
-            key={i}
-            className={`swiper-pagination-bullet ${i === active ? "swiper-pagination-bullet-active" : ""}`}
-            onClick={() => swiperRef.current?.slideToLoop(i)}
-            style={{ cursor: "pointer" }}
-          />
-        ))}
+      {/* 左右浮动切换按钮（悬浮于 cover flow 两侧，对齐正文列宽，z-index 50 高于旋转 slide） */}
+      <div className="works-nav-rail">
+        <button
+          type="button"
+          className="works-nav-btn prev"
+          aria-label="上一个项目"
+          onClick={() => swiperRef.current?.slidePrev()}
+        >
+          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
+        </button>
+        <button
+          type="button"
+          className="works-nav-btn next"
+          aria-label="下一个项目"
+          onClick={() => swiperRef.current?.slideNext()}
+        >
+          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
+        </button>
       </div>
 
       {/* 联动详情面板 */}

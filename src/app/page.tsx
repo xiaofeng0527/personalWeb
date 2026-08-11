@@ -12,7 +12,7 @@ import Footer from "@/components/home/Footer";
 export const revalidate = 60;
 
 export default async function HomePage() {
-  const [profileRow, worksRow, reviewsRow, skillsRow, articlesCount] =
+  const [profileRow, worksRow, reviewsRow, skillsRow, articlesCount, latestArticles] =
     await Promise.all([
       prisma.profile.findFirst(),
       prisma.work.findMany({
@@ -25,6 +25,22 @@ export default async function HomePage() {
       }),
       prisma.skill.findMany({ where: { deletedAt: null }, orderBy: { sortOrder: "asc" } }),
       prisma.article.count({ where: { visible: true, deletedAt: null } }),
+      prisma.article.findMany({
+        where: { visible: true, deletedAt: null },
+        orderBy: { publishedAt: "desc" },
+        take: 3,
+        select: {
+          id: true,
+          title: true,
+          source: true,
+          sourceUrl: true,
+          summary: true,
+          kind: true,
+          category: true,
+          likes: true,
+          publishedAt: true,
+        },
+      }),
     ]);
 
   if (!profileRow) {
@@ -74,36 +90,12 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* 3. 时间倒序经历 */}
-      <section id="exp" className="section">
-        <div className="wrap">
-          <div className="sec-head">
-            <div className="sec-index">03 / 经历</div>
-            <h2 className="sec-title">职业时间轴</h2>
-            <p className="sec-desc">从初级到主导落地，每一步都在把能力变成结果。</p>
-          </div>
-          <Timeline items={profile.experiences} />
-        </div>
-      </section>
-
-      {/* 4. 技能雷达 + 技术栈墙 */}
-      <section id="skills" className="section">
-        <div className="wrap">
-          <div className="sec-head">
-            <div className="sec-index">04 / 技能</div>
-            <h2 className="sec-title">能力模型 & 技术栈</h2>
-            <p className="sec-desc">六维能力雷达，加上常用技术栈一览。</p>
-          </div>
-          <RadarSkills radar={profile.radar} skillGroups={skillGroups} />
-        </div>
-      </section>
-
-      {/* 5. 项目精选 Cover Flow */}
+      {/* 3. 项目精选 Cover Flow */}
       <section id="works" className="section">
         <div className="wrap">
           <div className="works-header">
             <div className="sec-head" style={{ marginBottom: 0 }}>
-              <div className="sec-index">05 / 项目</div>
+              <div className="sec-index">03 / 项目</div>
               <h2 className="sec-title">精选项目</h2>
             </div>
             <span className="works-hint">← 拖拽 / 点击箭头切换 →</span>
@@ -112,22 +104,46 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* 6. 动态引导 */}
-      <section id="dyn" className="section">
-        <div className="wrap">
-          <ArticlesLead count={articlesCount} />
-        </div>
-      </section>
-
-      {/* 7. 推荐评价 */}
+      {/* 4. 推荐评价 */}
       <section id="reco" className="section">
         <div className="wrap">
           <div className="sec-head">
-            <div className="sec-index">07 / 评价</div>
+            <div className="sec-index">04 / 评价</div>
             <h2 className="sec-title">他们怎么说</h2>
             <p className="sec-desc">来自合作过的同事与负责人。</p>
           </div>
           <ReviewGrid reviews={reviews} />
+        </div>
+      </section>
+
+      {/* 5. 时间倒序经历 */}
+      <section id="exp" className="section">
+        <div className="wrap">
+          <div className="sec-head">
+            <div className="sec-index">05 / 经历</div>
+            <h2 className="sec-title">职业时间轴</h2>
+            <p className="sec-desc">从初级到主导落地，每一步都在把能力变成结果。</p>
+          </div>
+          <Timeline items={profile.experiences} />
+        </div>
+      </section>
+
+      {/* 6. 技能雷达 + 技术栈墙 */}
+      <section id="skills" className="section">
+        <div className="wrap">
+          <div className="sec-head">
+            <div className="sec-index">06 / 技能</div>
+            <h2 className="sec-title">能力模型 & 技术栈</h2>
+            <p className="sec-desc">六维能力雷达，加上常用技术栈一览。</p>
+          </div>
+          <RadarSkills radar={profile.radar} skillGroups={skillGroups} />
+        </div>
+      </section>
+
+      {/* 7. 动态引导 */}
+      <section id="dyn" className="section">
+        <div className="wrap">
+          <ArticlesLead articles={latestArticles} total={articlesCount} />
         </div>
       </section>
 

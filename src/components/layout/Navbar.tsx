@@ -8,11 +8,11 @@ import { useContact } from "./contact-context";
 
 const SECTIONS = [
   { id: "home", label: "首页" },
-  { id: "skills", label: "技能" },
   { id: "works", label: "项目" },
-  { id: "dyn", label: "动态" },
-  { id: "exp", label: "经历" },
   { id: "reco", label: "评价" },
+  { id: "exp", label: "经历" },
+  { id: "skills", label: "技能" },
+  { id: "dyn", label: "动态" },
 ];
 
 export default function Navbar() {
