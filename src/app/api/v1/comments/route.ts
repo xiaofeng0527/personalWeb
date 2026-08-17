@@ -34,6 +34,20 @@ export async function POST(req: Request) {
   if (!EMAIL_RE.test(email)) return resp(400, "邮箱格式不正确");
   if (content.length < 2) return resp(400, "评论内容太短");
 
+  // 简单限频: 同一邮箱对同一动态 60s 内只能评论一次 (DB 滑动窗口, 无需外部存储, Serverless 安全)
+  try {
+    const recent = await prisma.comment.count({
+      where: {
+        articleId,
+        email,
+        createdAt: { gt: new Date(Date.now() - 60 * 1000) },
+      },
+    });
+    if (recent > 0) return resp(429, "操作过于频繁，请稍后再试");
+  } catch {
+    // 限频查询失败不阻断主流程
+  }
+
   try {
     await prisma.comment.create({
       data: { articleId, author, email, content, status: "pending" },

@@ -4,8 +4,24 @@ import ArticleTabs from "@/components/articles/ArticleTabs";
 import ArticleList from "@/components/articles/ArticleList";
 
 export const metadata: Metadata = {
-  title: "动态 · 陈思远",
-  description: "原创思考与行业转载动态",
+  title: "动态",
+  description: "陈思远原创思考与行业转载动态：技术实践、AI 前沿与开发经验分享。",
+  keywords: ["动态", "技术博客", "全栈开发", "AI 前沿", "原创文章"],
+  alternates: { canonical: "/articles" },
+  openGraph: {
+    type: "website",
+    locale: "zh_CN",
+    url: "/articles",
+    title: "动态 · 陈思远",
+    description: "原创思考与行业转载动态：技术实践、AI 前沿与开发经验分享。",
+    images: ["/logo.jpg"],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "动态 · 陈思远",
+    description: "原创思考与行业转载动态：技术实践、AI 前沿与开发经验分享。",
+    images: ["/logo.jpg"],
+  },
 };
 
 export const revalidate = 60;

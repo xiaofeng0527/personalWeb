@@ -88,11 +88,7 @@ export default function Navbar() {
 
         <div className="nav-links">{SECTIONS.map(renderLink)}</div>
 
-        <button
-          className="nav-cta-link"
-          onClick={openContact}
-          style={{ border: undefined }}
-        >
+        <button className="nav-cta-link" onClick={openContact}>
           联系我们
         </button>
 
@@ -110,11 +106,15 @@ export default function Navbar() {
       <div className={`nav-mobile ${mobileOpen ? "open" : ""}`}>
         {SECTIONS.map((s) =>
           s.id === "dyn" ? (
-            <Link key={s.id} href="/articles">
+            <Link key={s.id} href="/articles" onClick={() => setMobileOpen(false)}>
               {s.label}
             </Link>
           ) : (
-            <Link key={s.id} href={linkHref(s.id)}>
+            <Link
+              key={s.id}
+              href={linkHref(s.id)}
+              onClick={() => setMobileOpen(false)}
+            >
               {s.label}
             </Link>
           )

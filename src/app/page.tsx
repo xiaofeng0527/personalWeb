@@ -1,3 +1,4 @@
+import { unstable_cache } from "next/cache";
 import { prisma } from "@/lib/db";
 import { parseProfile, toWorkDTO, groupSkills } from "@/lib/serialize";
 import HeroCard from "@/components/home/HeroCard";
@@ -11,14 +12,23 @@ import Footer from "@/components/home/Footer";
 
 export const revalidate = 60;
 
+// 作品列表走标签缓存：后台任意作品增删改都 revalidateTag("works") 即时失效，
+// 软删除后前台不再有 60s 缓存窗口（根治旧 #2.1 缓存盲区）。
+const getHomeWorks = unstable_cache(
+  () =>
+    prisma.work.findMany({
+      where: { visible: true, deletedAt: null },
+      orderBy: { sortOrder: "asc" },
+    }),
+  ["home-works"],
+  { tags: ["works"] },
+);
+
 export default async function HomePage() {
   const [profileRow, worksRow, reviewsRow, skillsRow, articlesCount, latestArticles] =
     await Promise.all([
       prisma.profile.findFirst(),
-      prisma.work.findMany({
-        where: { visible: true, deletedAt: null },
-        orderBy: { sortOrder: "asc" },
-      }),
+      getHomeWorks(),
       prisma.review.findMany({
         where: { visible: true, deletedAt: null },
         orderBy: { createdAt: "desc" },
@@ -149,6 +159,7 @@ export default async function HomePage() {
 
       <Footer
         name={profile.heroTitle}
+        subtitle={profile.heroSubtitle}
         email={profile.contacts.email}
         github={profile.contacts.github}
       />

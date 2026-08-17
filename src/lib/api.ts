@@ -57,7 +57,7 @@ export async function readJson(req: Request) {
  */
 export async function writeAudit(params: {
   adminId: string;
-  action: "create" | "update" | "delete";
+  action: "create" | "update" | "delete" | "restore" | "hard-delete";
   target: string; // 形如 "Work:ckxxx"
   before?: unknown;
   after?: unknown;

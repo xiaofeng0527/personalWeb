@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { prisma } from "@/lib/db";
-import { parseTech, parseWorkCase } from "@/lib/serialize";
+import { parseTech, parseWorkCase, parseWorkGallery } from "@/lib/serialize";
 import WorkForm, {
   EMPTY_WORK,
   type WorkFormValue,
@@ -43,6 +43,8 @@ export default async function AdminWorkEditPage({
       caseSolution: c?.solution ?? "",
       casePoints: (c?.points ?? []).join("\n"),
       caseResults: c?.results ?? [],
+      gallery: parseWorkGallery(w.galleryJson),
+      galleryInterval: w.galleryInterval ?? 4,
     };
     title = `编辑:${w.title}`;
   }

@@ -7,6 +7,7 @@ import type { Swiper as SwiperClass } from "swiper";
 import "swiper/css";
 import "swiper/css/effect-coverflow";
 import { STATUS_MAP, TYPE_LABEL, numBadge } from "@/lib/format";
+import WorkGallery from "@/components/home/WorkGallery";
 
 interface WorkDTO {
   id: string;
@@ -20,6 +21,8 @@ interface WorkDTO {
   cover?: string | null;
   url?: string | null;
   repo?: string | null;
+  gallery?: string[];
+  galleryInterval?: number;
   case?: {
     bg?: string;
     challenges?: string[];
@@ -29,17 +32,11 @@ interface WorkDTO {
   } | null;
 }
 
-const STATUS_BADGE: Record<string, string> = {
-  live: "badge-live",
-  development: "badge-dev",
-  concept: "badge-concept",
-};
-
 const TYPE_EN: Record<string, string> = {
-  web: "Website",
-  mini: "Mini Program",
-  tool: "Tool",
+  website: "Website",
   app: "App",
+  design: "Design",
+  other: "Other",
 };
 
 export default function WorksCoverFlow({ works }: { works: WorkDTO[] }) {
@@ -48,12 +45,14 @@ export default function WorksCoverFlow({ works }: { works: WorkDTO[] }) {
   const [caseOpen, setCaseOpen] = useState(false);
 
   if (!works.length) return null;
-  // Swiper 在 slidesPerView:"auto"+centeredSlides 下需要足够多 slide 才能正确首尾循环;
-  // 作品仅 4 个时 loop 会被 Swiper 直接禁用(TOTAL_SLIDES==4, DUP==0, 无法循环),
-  // 故复制成 3 份喂给它, 两侧始终有充足 slide, 无缝循环; realIndex%works.length 仍映射回真实作品.
-  const loopedWorks = works.length < 6 ? [...works, ...works, ...works] : works;
+  // Swiper loop 硬规则: 总 slide 数必须 ≥ slidesPerView × 2, 否则 Swiper 会把活动 slide 挤到
+  // 末尾凑循环缓冲区, 导致一侧空白. 桌面端 slidesPerView=5 → 至少 10 张.
+  // 作品少于 6 个时复制成 4 份喂给它(3 个作品 → 12 张, 4 个作品 → 16 张, 都 ≥ 10),
+  // 两侧始终有充足 slide, 中心不会被 Swiper 推到边缘.
+  // 起始位落在"第二份的第一个作品"上(works.length), 无论作品数是 3 / 4 / 5, 中心都是 works[0].
+  const loopedWorks = works.length < 6 ? [...works, ...works, ...works, ...works] : works;
+  const initialSlide = works.length;
   const w = works[active];
-  const statusBadge = STATUS_BADGE[w.status] || "badge-concept";
 
   return (
     <div className="works-wrap">
@@ -68,7 +67,7 @@ export default function WorksCoverFlow({ works }: { works: WorkDTO[] }) {
           640: { slidesPerView: 3, spaceBetween: 20 },
           1024: { slidesPerView: 5, spaceBetween: 24 },
         }}
-        initialSlide={4}
+        initialSlide={initialSlide}
         loop
         loopAdditionalSlides={3}
         watchSlidesProgress
@@ -131,10 +130,8 @@ export default function WorksCoverFlow({ works }: { works: WorkDTO[] }) {
                       <span key={t}>{t}</span>
                     ))}
                   </div>
-                  <div className="work-footer">
-                    <span className="work-roman">MMXXVI</span>
-                    <span className="work-go">查看详情 <span className="work-arrow">→</span></span>
-                  </div>
+                  {/* 封面只用作 cover flow 切换，不再挂"查看详情"CTA —— 点卡片居中即联动详情面板
+                      （整个卡片 onClick → swiperRef.slideToLoop），detail-preview 才是项目真正入口。 */}
                 </div>
               </div>
             </div>
@@ -165,49 +162,28 @@ export default function WorksCoverFlow({ works }: { works: WorkDTO[] }) {
 
       {/* 联动详情面板 */}
       <div className="detail-panel">
-        <div className={`detail-card ${caseOpen ? "" : ""}`}>
-          <div className="detail-top">
-            <div className="detail-preview">
+        <div className="detail-card detail-card-gallery">
+          <div className="detail-preview detail-preview-hero">
+            {w.gallery && w.gallery.length > 0 ? (
+              <WorkGallery images={w.gallery} interval={w.galleryInterval ?? 4} />
+            ) : w.cover ? (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img className="work-gallery-img" src={w.cover} alt="" />
+            ) : (
               <span className="detail-preview-text">{w.title}</span>
-            </div>
-            <div className="detail-info">
-              <div className="detail-badges">
-                <span className={`badge ${statusBadge}`}>
-                  {STATUS_MAP[w.status] || w.status}
-                </span>
-                <span className="badge badge-type">{w.type}</span>
-                <span className="badge badge-num">No.{numBadge(active)}</span>
-              </div>
-              <div className="detail-title">{w.title}</div>
-              <div className="detail-desc">{w.description}</div>
-              <div className="detail-role">我的角色 · {w.role}</div>
-              <div className="detail-tech">
-                {w.tech.map((t) => (
-                  <span key={t}>{t}</span>
-                ))}
-              </div>
-              <div className="detail-actions">
-                {w.url ? (
-                  <a className="btn btn-primary" href={w.url} target="_blank" rel="noreferrer">
-                    访问项目
-                  </a>
-                ) : null}
-                {w.repo ? (
-                  <a className="btn btn-ghost" href={w.repo} target="_blank" rel="noreferrer">
-                    查看代码
-                  </a>
-                ) : null}
-                {w.case ? (
-                  <button
-                    className="btn btn-ghost case-toggle-btn case-toggle"
-                    onClick={() => setCaseOpen((v) => !v)}
-                  >
-                    {caseOpen ? "收起案例" : "案例研究"}
-                  </button>
-                ) : null}
-              </div>
-            </div>
+            )}
           </div>
+
+          {w.case ? (
+            <div className="case-toggle-row">
+              <button
+                className="btn btn-ghost case-toggle-btn case-toggle"
+                onClick={() => setCaseOpen((v) => !v)}
+              >
+                {caseOpen ? "收起案例研究" : "案例研究 · 背景 / 挑战 / 解法"}
+              </button>
+            </div>
+          ) : null}
 
           {w.case && (
             <div className={`case-expand ${caseOpen ? "open" : ""}`}>

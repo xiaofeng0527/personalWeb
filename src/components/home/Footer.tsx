@@ -5,10 +5,12 @@ import { useContact } from "@/components/layout/contact-context";
 
 export default function Footer({
   name,
+  subtitle,
   email,
   github,
 }: {
   name: string;
+  subtitle?: string;
   email?: string;
   github?: string;
 }) {
@@ -21,7 +23,7 @@ export default function Footer({
           <div className="footer-name">
             <span className="grad">{name}</span>
           </div>
-          <p>全栈开发工程师 · 用代码把想法变成产品</p>
+          {subtitle ? <p>{subtitle}</p> : null}
           {email && <p>{email}</p>}
         </div>
         <div className="footer-links">

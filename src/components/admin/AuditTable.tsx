@@ -13,6 +13,8 @@ const ACTION_LABEL: Record<string, string> = {
   create: "新增",
   update: "更新",
   delete: "删除",
+  restore: "恢复",
+  "hard-delete": "彻底删除",
 };
 
 export default function AuditTable({ rows }: { rows: AuditRow[] }) {

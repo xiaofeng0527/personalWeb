@@ -1,4 +1,4 @@
-import { revalidatePath } from "next/cache";
+import { revalidatePath, revalidateTag } from "next/cache";
 import { prisma } from "@/lib/db";
 import {
   ok,
@@ -101,6 +101,8 @@ export async function PUT(req: Request, { params }: Ctx) {
     if (has("case") || has("caseJson")) {
       data.caseJson = toJson(body.case ?? body.caseJson);
     }
+    if (has("gallery")) data.galleryJson = toJson(strArray(body.gallery));
+    if (has("galleryInterval")) data.galleryInterval = num(body.galleryInterval, before.galleryInterval);
 
     if (Object.keys(data).length === 0) {
       return err(40001, "没有需要更新的字段", 400);
@@ -120,6 +122,8 @@ export async function PUT(req: Request, { params }: Ctx) {
     });
 
     revalidatePath("/");
+    revalidatePath(`/works/${before.slug}`);
+    revalidateTag("works");
     return ok(toWorkDTO(updated), "保存成功");
   } catch (e) {
     console.error("[admin/works/:id][PUT]", e);
@@ -151,6 +155,8 @@ export async function DELETE(_req: Request, { params }: Ctx) {
     });
 
     revalidatePath("/");
+    revalidatePath(`/works/${before.slug}`);
+    revalidateTag("works");
     return ok(null, "已删除");
   } catch (e) {
     console.error("[admin/works/:id][DELETE]", e);

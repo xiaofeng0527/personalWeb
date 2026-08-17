@@ -1,4 +1,4 @@
-import { revalidatePath } from "next/cache";
+import { revalidatePath, revalidateTag } from "next/cache";
 import { prisma } from "@/lib/db";
 import { ok, err, requireAdmin, readJson, writeAudit } from "@/lib/api";
 import { str, num, clampNum, strArray } from "@/lib/payload";
@@ -158,6 +158,7 @@ export async function PUT(req: Request) {
     }
 
     revalidatePath("/");
+    revalidateTag("profile"); // 标签页 title / og / twitter 立即同步
     return ok({ id: result.id }, "保存成功");
   } catch (e) {
     console.error("[admin/profile][PUT]", e);

@@ -450,8 +450,8 @@ a {
 /* ===================== 2. 核心数据看板 ===================== */
 .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
 .stat {
-  background: var(--bg-secondary);
-  border: 1px solid var(--border);
+  background: var(--bg-tertiary);
+  border: 1px solid color-mix(in srgb, var(--border) 65%, var(--primary) 16%);
   border-radius: var(--radius-lg);
   padding: 26px 24px;
   position: relative;
@@ -478,9 +478,10 @@ a {
   background-clip: text;
   -webkit-text-fill-color: transparent;
   font-variant-numeric: tabular-nums;
+  filter: drop-shadow(0 2px 14px color-mix(in srgb, var(--primary) 35%, transparent));
 }
 .stat-unit { font-size: 18px; font-weight: 600; margin-left: 2px; color: var(--text-primary); }
-.stat-label { color: var(--text-secondary); font-size: 13.5px; margin-top: 6px; }
+.stat-label { color: var(--text-secondary); font-size: 13.5px; margin-top: 6px; letter-spacing: 0.02em; }
 
 /* ===================== 3. 时间倒序经历 ===================== */
 .timeline { position: relative; padding-left: clamp(22px, 4vw, 34px); }
@@ -592,6 +593,10 @@ a {
 .works-hint { font-family: var(--font-mono); font-size: 12px; color: var(--text-tertiary); }
 .works-wrap { position: relative; padding: 8px 0 28px; width: 100vw; margin-left: calc(50% - 50vw); }
 .swiper { width: 100%; height: 580px; overflow: hidden; position: relative; perspective: 1200px; }
+  /* 关掉 swiper coverflow 自带的 .swiper-slide-shadow 投影 —— 默认 3D shadow 用 :before/:after
+     在 active slide 底部画一道金色弧线,被 swiper overflow:hidden 截断后形成突兀的 U 形光带。
+     coverflow 本身的 3D 立体感由 rotateY/translateZ 提供,关闭阴影不影响。 */
+  .swiper-slide-shadow { display: none !important; }
 .swiper-wrapper { align-items: flex-start; height: 100%; padding-top: 10px; }
 .swiper-slide {
   width: auto;
@@ -599,17 +604,25 @@ a {
   height: auto;
   max-height: 500px;
   background: var(--bg-secondary);
-  border: 1px solid var(--border);
+  /* 第二轮微调:非 active 卡边框从纯 var(--border) 改为 primary 18% 混色 ——
+     让两侧卡和 active 卡"同一套色系",消除"两个世界"的冷热割裂。
+     active 仍是 primary 35%,梯度对比依旧清晰,但整体不再突兀。 */
+  border: 1px solid color-mix(in srgb, var(--primary) 18%, var(--border));
   border-radius: var(--radius-lg);
   overflow: visible;
   transition: border-color .4s, box-shadow .4s;
   cursor: pointer;
 }
 .swiper-slide-active {
-  border-color: var(--primary);
+  /* 阴影挪到这里（外层 slide = 卡片实际边框）,
+     关键:让阴影边界正好贴着卡片的 border,不再"漂"在内层下沿。
+     第二轮微调:active 卡"贴地"一些 —— 原 primary 55% + 0 6px 14px + 内层 scale/brightness/saturate
+     综合下来让 active 比两侧卡亮一档,在 coverflow 里像"漂"起来,下沿阴影 + 内层暖光形成的横向条带
+     用户觉得"怪"。整体往平面靠拢,与两侧冷色卡的对比度收窄。 */
+  border-color: color-mix(in srgb, var(--primary) 35%, transparent);
   box-shadow:
-    0 24px 70px color-mix(in srgb, var(--primary) 28%, transparent),
-    0 0 0 1px color-mix(in srgb, var(--primary) 35%, transparent) inset;
+    0 4px 10px color-mix(in srgb, var(--primary) 15%, transparent),
+    0 0 0 1px color-mix(in srgb, var(--primary) 25%, transparent) inset;
   z-index: 2;
 }
 /* 立体感:缩放/透明度/滤镜作用在 slide 内部容器,避免覆盖 Swiper 的 3D transform(rotateY/translate3d) */
@@ -626,59 +639,12 @@ a {
 }
 .swiper-slide-active .work-card-inner {
   opacity: 1;
-  transform: scale(1.02);
-  filter: blur(0) brightness(1.06) saturate(1.08);
-  box-shadow:
-    0 30px 80px color-mix(in srgb, var(--primary) 30%, transparent),
-    0 0 0 1px color-mix(in srgb, var(--primary) 35%, transparent) inset;
-  /* 呼吸光晕：让 active 卡像被聚光灯打着 */
-  animation: cardPulse 3.6s ease-in-out infinite;
-}
-@keyframes cardPulse {
-  0%, 100% {
-    box-shadow:
-      0 30px 80px color-mix(in srgb, var(--primary) 30%, transparent),
-      0 0 0 1px color-mix(in srgb, var(--primary) 35%, transparent) inset;
-  }
-  50% {
-    box-shadow:
-      0 38px 100px color-mix(in srgb, var(--primary) 50%, transparent),
-      0 0 0 1px color-mix(in srgb, var(--primary) 60%, transparent) inset;
-  }
-}
-/* 倒影：iTunes Cover Flow 标志性视觉, 仅 active 卡显示 */
-.swiper-slide-active .work-card-inner {
-  -webkit-box-reflect: below 3px linear-gradient(
-    to bottom,
-    transparent 4%,
-    color-mix(in srgb, var(--primary) 28%, transparent) 14%,
-    color-mix(in srgb, var(--primary) 14%, transparent) 26%,
-    transparent 38%
-  );
-}
-/* 下方暖光晕：让 active 卡像站在聚光灯下, 补强 webkit-box-reflect 在 swiper overflow 下的裁切 */
-.swiper-slide-active .work-card-inner::before {
-  content: "";
-  position: absolute;
-  left: 6%;
-  right: 6%;
-  top: 100%;
-  height: 70px;
-  margin-top: 4px;
-  background: linear-gradient(
-    to bottom,
-    color-mix(in srgb, var(--primary) 32%, transparent) 0%,
-    color-mix(in srgb, var(--primary) 12%, transparent) 35%,
-    transparent 100%
-  );
-  filter: blur(12px);
-  border-radius: 50%;
-  opacity: 0.75;
-  pointer-events: none;
-  z-index: -1;
-}
-.work-card-inner:hover {
-  box-shadow: 0 26px 72px color-mix(in srgb, var(--primary-2) 30%, transparent);
+  /* 第二轮微调:不再放大,也不再做 brightness/saturate 加成 —— 让 active 在视觉上和两侧卡
+     "一个平面,只多一道边"。保留 coverflow 的 3D rotateY/translateZ 给立体感。 */
+  transform: scale(1);
+  filter: blur(0) brightness(1) saturate(1);
+  /* 不再内层加 box-shadow —— 会和卡片外层边框错位。
+     阴影任务已全权交给 .swiper-slide-active。 */
 }
 .work-cover {
   position: relative;
@@ -693,12 +659,14 @@ a {
   border: 1px solid color-mix(in srgb, var(--primary) 22%, transparent);
   isolation: isolate;
 }
-/* 内嵌金边相框 */
+/* 内嵌金边相框 —— 主次分明：主卡边框/标题是焦点,内嵌相框退到背景。
+     原 1px primary 38% 比主卡 22% 边框还粗还亮,在 active 卡上像"卡中卡"抢戏。
+     改 1px primary 14%,距离 inset 12px 不变,只起"卡片有内嵌工艺感"的暗示,不主导视线。 */
 .work-cover::before {
   content: "";
   position: absolute;
   inset: 12px;
-  border: 1px solid color-mix(in srgb, var(--primary) 38%, transparent);
+  border: 1px solid color-mix(in srgb, var(--primary) 14%, transparent);
   border-radius: calc(var(--radius-lg) - 8px);
   pointer-events: none;
   z-index: 1;
@@ -715,12 +683,14 @@ a {
   pointer-events: none;
   z-index: 0;
 }
-/* 四角直角装饰 */
+/* 四角直角装饰 —— 主次分明：和内嵌相框一起退到背景。
+     原 1px primary 60% 在 active 卡上四角"L"形很亮,像在抢主卡的视觉中心。
+     改 1px primary 28%,只起"相机取景器"的暗示感。 */
 .work-corner {
   position: absolute;
   width: 22px; height: 22px;
   border: 1px solid var(--primary);
-  opacity: 0.6;
+  opacity: 0.28;
   z-index: 2;
 }
 .work-corner.tl { top: 22px; left: 22px; border-right: 0; border-bottom: 0; }
@@ -927,11 +897,38 @@ a {
   .works-nav-btn.next { right: 6%; }
 }
 .detail-panel { max-width: 980px; margin: 8px auto 0; }
-.detail-card { background: var(--bg-secondary); border: 1px solid var(--border); border-radius: var(--radius-xl); overflow: hidden; transition: opacity 0.4s, transform 0.4s; }
+.detail-card { background: var(--bg-secondary); border: 1px solid color-mix(in srgb, var(--border) 55%, transparent); border-radius: var(--radius-lg); overflow: hidden; transition: opacity 0.4s, transform 0.4s; }
 .detail-card.switching { opacity: 0; transform: translateY(12px); }
 .detail-top { display: grid; grid-template-columns: 1.15fr 0.85fr; }
-.detail-preview { aspect-ratio: 16/10; background: linear-gradient(135deg, color-mix(in srgb, var(--primary) 8%, transparent), color-mix(in srgb, var(--primary-2) 8%, transparent)), var(--bg-tertiary); display: flex; align-items: center; justify-content: center; }
-.detail-preview-text { font-family: var(--font-mono); font-size: 14px; color: var(--text-tertiary); }
+  .detail-preview { position: relative; aspect-ratio: 16/10; overflow: hidden; background: linear-gradient(135deg, color-mix(in srgb, var(--primary) 8%, transparent), color-mix(in srgb, var(--primary-2) 8%, transparent)), var(--bg-tertiary); display: flex; align-items: center; justify-content: center; }
+  .detail-preview-text { font-family: var(--font-mono); font-size: 14px; color: var(--text-tertiary); }
+  .work-gallery { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .work-gallery .swiper-slide { height: 100%; }
+  /* 详情页 + 首页联动面板 图集轮播：cover 会裁切竖图(800x1350 进 16:9 会只留中间一条),
+     contain 才能 100% 看到全图。代价是竖图会有左右渐变留白,但比例严格不拉伸/不裁切。
+     留白由 detail-preview 的 fallback 渐变填充,视觉上是"海报嵌进海报框"。 */
+  .work-gallery-img { width: 100%; height: 100%; object-fit: contain; display: block; background: var(--bg-tertiary); }
+  /* 全宽图集观感优化: contain 模式下竖图左右会留出黑底,
+     用 radial-gradient 中心高光 + 边角压暗把"画框"感做出来, 让留白不显空旷 */
+  .detail-preview-hero::before {
+    content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 1;
+    background:
+      radial-gradient(ellipse at center, transparent 50%, rgba(0,0,0,0.55) 100%),
+      linear-gradient(180deg, color-mix(in srgb, var(--primary) 6%, transparent), transparent 25%, transparent 75%, color-mix(in srgb, var(--primary-2) 6%, transparent));
+  }
+  .detail-preview-hero > .work-gallery { z-index: 2; }
+  .work-gallery .swiper-pagination { bottom: 12px; }
+  .work-gallery .swiper-pagination-bullet { background: var(--text-tertiary); opacity: .55; }
+  .work-gallery .swiper-pagination-bullet-active { background: var(--primary); opacity: 1; box-shadow: 0 0 8px var(--primary); }
+  /* ===== /works/[slug] 详情页全宽图集卡片 =====
+     右侧 badge/title/desc/role/tech/actions 已合并到顶部海报,
+     这里只剩图集轮播 + 案例研究。卡片更窄、aspect-ratio 更电影感,避免 4K 上拉变形。 */
+  .detail-card-gallery { max-width: 1080px; margin: 32px auto 0; }
+  .detail-preview-hero { aspect-ratio: 16/9; min-height: 340px; }
+  @media (max-width: 768px) { .detail-preview-hero { aspect-ratio: 16/10; min-height: 240px; } }
+  /* 首页联动面板 + 详情页 共用：图集下方的"案例研究"单按钮 row（替代原 detail-actions） */
+  .case-toggle-row { padding: 14px 22px 18px; display: flex; gap: 10px; flex-wrap: wrap; border-top: 1px solid color-mix(in srgb, var(--border) 65%, transparent); }
+  .case-toggle-row .case-toggle-btn { font-family: var(--font-mono); font-size: 12px; }
 .detail-info { padding: clamp(22px, 4vw, 34px); display: flex; flex-direction: column; justify-content: center; }
 .detail-badges { display: flex; gap: 8px; margin-bottom: 14px; flex-wrap: wrap; }
 .detail-title { font-family: var(--font-display); font-size: clamp(22px, 4vw, 28px); font-weight: 700; margin-bottom: 8px; }
@@ -1365,6 +1362,13 @@ a {
 }
 
 /* ===================== 后台管理 Console (MVP-4) ===================== */
+.adm-tabs { display: flex; gap: 8px; margin-bottom: 20px; flex-wrap: wrap; }
+.adm-tab { display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: var(--radius-sm); border: 1px solid var(--border); color: var(--text-secondary); font-size: 14px; transition: all .15s ease; }
+.adm-tab:hover { color: var(--text-primary); border-color: var(--text-tertiary); }
+.adm-tab.active { color: var(--bg-primary); background: var(--primary); border-color: var(--primary); font-weight: 600; }
+.adm-tab-count { font-size: 12px; padding: 1px 7px; border-radius: 999px; background: rgba(255, 255, 255, .08); }
+.adm-tab.active .adm-tab-count { background: rgba(0, 0, 0, .18); }
+
 .adm-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; margin-bottom: 22px; flex-wrap: wrap; }
 .adm-h1 { font-size: 22px; font-weight: 700; margin: 0 0 4px; }
 .adm-sub { margin: 0; font-size: 13px; color: var(--text-secondary); }
@@ -1456,6 +1460,8 @@ a {
 .adm-act-create { color: var(--success); border-color: rgba(52, 211, 153, .4); background: rgba(52, 211, 153, .1); }
 .adm-act-update { color: var(--primary); border-color: rgba(0, 229, 255, .4); background: rgba(0, 229, 255, .1); }
 .adm-act-delete { color: var(--danger); border-color: rgba(255, 99, 132, .4); background: rgba(255, 99, 132, .1); }
+.adm-act-restore { color: var(--success); border-color: rgba(52, 211, 153, .4); background: rgba(52, 211, 153, .1); }
+.adm-act-hard-delete { color: var(--danger); border-color: rgba(255, 99, 132, .5); background: rgba(255, 99, 132, .16); font-weight: 600; }
 .adm-mono { font-family: var(--font-mono); font-size: 12px; }
 .adm-audit-summary {
   font-family: var(--font-mono);
@@ -1499,12 +1505,19 @@ a {
 .adm-check { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; color: var(--text-primary); cursor: pointer; }
 .adm-check input { width: 16px; height: 16px; accent-color: var(--primary); cursor: pointer; }
 
-.adm-actions { display: flex; gap: 10px; align-items: center; margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--border); }
+.adm-actions { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-top: 24px; padding: 16px 20px; background: var(--bg-secondary); border: 1px solid var(--border); border-radius: var(--radius-md); }
 .adm-msg { font-size: 13px; }
 .adm-msg-ok { color: var(--success); }
 .adm-msg-err { color: var(--danger); }
 
 .adm-empty { padding: 44px 20px; text-align: center; color: var(--text-tertiary); font-size: 13px; }
+
+/* 作品图集管理 */
+.gp-list { display: flex; flex-direction: column; gap: 10px; margin-bottom: 6px; }
+.gp-row { display: flex; align-items: center; gap: 8px; }
+.gp-thumb { width: 54px; height: 38px; object-fit: cover; border-radius: 6px; border: 1px solid var(--border); background: var(--bg-tertiary); flex: none; }
+.gp-row .adm-input { flex: 1; min-width: 0; }
+.gp-row .adm-btn-sm { flex: none; }
 .adm-chip-row { display: flex; flex-wrap: wrap; gap: 6px; }
 .adm-chip { padding: 2px 8px; border-radius: 6px; font-size: 11px; background: var(--bg-tertiary); border: 1px solid var(--border); color: var(--text-secondary); }
 

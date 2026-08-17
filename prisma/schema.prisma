@@ -36,6 +36,8 @@ model Work {
   sortOrder  Int      @default(0)
   visible    Boolean  @default(true)
   caseJson   String? // 案例研究结构化 JSON
+  galleryJson String? // 作品图集 URL 数组 JSON（后台可填地址或上传文件）
+  galleryInterval Int @default(4) // 图集轮播间隔(秒)
   deletedAt  DateTime?
   createdAt  DateTime @default(now())
   updatedAt  DateTime @updatedAt

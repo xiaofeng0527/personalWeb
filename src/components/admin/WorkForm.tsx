@@ -22,6 +22,8 @@ export interface WorkFormValue {
   caseSolution: string;
   casePoints: string;
   caseResults: { num: string; label: string }[];
+  gallery: string[];
+  galleryInterval: number;
 }
 
 export const EMPTY_WORK: WorkFormValue = {
@@ -42,6 +44,8 @@ export const EMPTY_WORK: WorkFormValue = {
   caseSolution: "",
   casePoints: "",
   caseResults: [],
+  gallery: [],
+  galleryInterval: 4,
 };
 
 const toLines = (s: string) =>
@@ -74,6 +78,42 @@ export default function WorkForm({
       next[i] = { ...next[i], [key]: val };
       return { ...prev, caseResults: next };
     });
+
+  const setGallery = (next: string[]) => setV((prev) => ({ ...prev, gallery: next }));
+  const removeGallery = (i: number) =>
+    setGallery(v.gallery.filter((_, idx) => idx !== i));
+  const moveGallery = (i: number, dir: -1 | 1) => {
+    const j = i + dir;
+    if (j < 0 || j >= v.gallery.length) return;
+    const next = [...v.gallery];
+    [next[i], next[j]] = [next[j], next[i]];
+    setGallery(next);
+  };
+  const addGalleryUrl = (url: string) => {
+    const u = url.trim();
+    if (u) setGallery([...v.gallery, u]);
+  };
+
+  const [uploading, setUploading] = useState(false);
+  async function uploadGalleryFile(file: File) {
+    setMsg(null);
+    const fd = new FormData();
+    fd.append("file", file);
+    setUploading(true);
+    try {
+      const res = await fetch("/api/v1/admin/upload", { method: "POST", body: fd });
+      const json = await res.json();
+      if (json.code !== 0) {
+        setMsg({ type: "err", text: json.message || "上传失败" });
+        return;
+      }
+      setGallery([...v.gallery, json.data.url]);
+    } catch {
+      setMsg({ type: "err", text: "上传异常，请重试" });
+    } finally {
+      setUploading(false);
+    }
+  }
 
   async function submit(e: React.FormEvent) {
     e.preventDefault();
@@ -112,6 +152,8 @@ export default function WorkForm({
       sortOrder: Number(v.sortOrder) || 0,
       visible: v.visible,
       case: hasCase ? caseObj : null,
+      gallery: v.gallery,
+      galleryInterval: Number(v.galleryInterval) || 4,
     };
 
     setSaving(true);
@@ -284,6 +326,101 @@ export default function WorkForm({
               在首页作品区展示该项目
             </label>
           </div>
+        </div>
+      </div>
+
+      <div className="adm-card">
+        <h2 className="adm-card-title">作品图集（详情页轮播）</h2>
+        <div className="adm-field">
+          <label className="adm-label">轮播间隔(秒)</label>
+          <input
+            className="adm-input"
+            type="number"
+            min={1}
+            max={30}
+            value={v.galleryInterval}
+            onChange={(e) => set("galleryInterval", Number(e.target.value))}
+          />
+          <span className="adm-hint">详情页预览图自动轮播的停留时长，默认 4 秒</span>
+        </div>
+        <div className="adm-field">
+          <label className="adm-label">图集图片</label>
+          <div className="gp-list">
+            {v.gallery.map((url, i) => (
+              <div className="gp-row" key={i}>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img className="gp-thumb" src={url} alt="" />
+                <input
+                  className="adm-input"
+                  value={url}
+                  onChange={(e) => {
+                    const n = [...v.gallery];
+                    n[i] = e.target.value;
+                    setGallery(n);
+                  }}
+                />
+                <button
+                  type="button"
+                  className="adm-btn adm-btn-sm"
+                  onClick={() => moveGallery(i, -1)}
+                  disabled={i === 0}
+                >
+                  ↑
+                </button>
+                <button
+                  type="button"
+                  className="adm-btn adm-btn-sm"
+                  onClick={() => moveGallery(i, 1)}
+                  disabled={i === v.gallery.length - 1}
+                >
+                  ↓
+                </button>
+                <button
+                  type="button"
+                  className="adm-btn adm-btn-sm adm-btn-danger"
+                  onClick={() => removeGallery(i)}
+                >
+                  移除
+                </button>
+              </div>
+            ))}
+            {v.gallery.length === 0 && (
+              <span className="adm-hint">暂无图片，可粘贴地址或上传文件</span>
+            )}
+          </div>
+        </div>
+        <div className="adm-field">
+          <label className="adm-label">添加图片地址</label>
+          <div style={{ display: "flex", gap: 10 }}>
+            <input className="adm-input" id="gp-url" placeholder="https://…" />
+            <button
+              type="button"
+              className="adm-btn adm-btn-sm"
+              onClick={() => {
+                const el = document.getElementById("gp-url") as HTMLInputElement | null;
+                if (el && el.value.trim()) {
+                  addGalleryUrl(el.value);
+                  el.value = "";
+                }
+              }}
+            >
+              添加
+            </button>
+          </div>
+        </div>
+        <div className="adm-field">
+          <label className="adm-label">上传文件</label>
+          <input
+            type="file"
+            accept="image/*"
+            onChange={(e) => {
+              const f = e.target.files?.[0];
+              if (f) uploadGalleryFile(f);
+              e.target.value = "";
+            }}
+            disabled={uploading}
+          />
+          {uploading && <span className="adm-hint">上传中…</span>}
         </div>
       </div>
 

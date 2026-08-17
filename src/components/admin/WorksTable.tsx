@@ -28,17 +28,23 @@ const STATUS_CLASS: Record<string, string> = {
   concept: "adm-badge-concept",
 };
 
-export default function WorksTable({ rows }: { rows: WorkRow[] }) {
+export default function WorksTable({
+  rows,
+  deleted = false,
+}: {
+  rows: WorkRow[];
+  deleted?: boolean;
+}) {
   const router = useRouter();
   const [pending, startTransition] = useTransition();
   const [busyId, setBusyId] = useState<string | null>(null);
   const [error, setError] = useState("");
 
-  async function call(id: string, init: RequestInit) {
+  async function call(id: string, init: RequestInit, suffix = "") {
     setBusyId(id);
     setError("");
     try {
-      const res = await fetch(`/api/v1/admin/works/${id}`, {
+      const res = await fetch(`/api/v1/admin/works/${id}${suffix}`, {
         headers: { "Content-Type": "application/json" },
         ...init,
       });
@@ -56,19 +62,43 @@ export default function WorksTable({ rows }: { rows: WorkRow[] }) {
   }
 
   const toggleVisible = (r: WorkRow) =>
-    call(r.id, { method: "PUT", body: JSON.stringify({ visible: !r.visible }) });
+    call(r.id, {
+      method: "PUT",
+      body: JSON.stringify({ visible: !r.visible }),
+    });
 
   const remove = (r: WorkRow) => {
-    if (!confirm(`确认删除项目「${r.title}」?\n删除后前台立即不再展示(数据软删可恢复)。`))
+    if (
+      !confirm(
+        `确认删除项目「${r.title}」?\n删除后前台立即不再展示(数据软删,可在回收站恢复)。`
+      )
+    )
       return;
     call(r.id, { method: "DELETE" });
+  };
+
+  const restore = (r: WorkRow) => {
+    if (!confirm(`恢复项目「${r.title}」?\n恢复后将在前台重新展示。`)) return;
+    call(r.id, { method: "POST" }, "/restore");
+  };
+
+  const hardRemove = (r: WorkRow) => {
+    if (
+      !confirm(
+        `⚠ 彻底删除项目「${r.title}」?\n此操作不可恢复,作品及其所有数据将被永久删除,且 slug 会被释放。`
+      )
+    )
+      return;
+    call(r.id, { method: "DELETE" }, "/hard");
   };
 
   if (rows.length === 0) {
     return (
       <div className="adm-table-wrap">
         <div className="adm-empty">
-          还没有项目。点击右上角「新建项目」添加第一个作品。
+          {deleted
+            ? "回收站为空,没有已删除的项目。"
+            : "还没有项目。点击右上角「新建项目」添加第一个作品。"}
         </div>
       </div>
     );
@@ -130,31 +160,56 @@ export default function WorksTable({ rows }: { rows: WorkRow[] }) {
                 </td>
                 <td className="adm-mono">{r.sortOrder}</td>
                 <td>
-                  <button
-                    className={`adm-badge ${r.visible ? "adm-badge-on" : "adm-badge-off"}`}
-                    style={{ cursor: "pointer" }}
-                    disabled={busyId === r.id}
-                    onClick={() => toggleVisible(r)}
-                    title="点击切换前台可见性"
-                  >
-                    {r.visible ? "显示中" : "已隐藏"}
-                  </button>
+                  {deleted ? (
+                    <span className="adm-badge adm-badge-off">已删除</span>
+                  ) : (
+                    <button
+                      className={`adm-badge ${r.visible ? "adm-badge-on" : "adm-badge-off"}`}
+                      style={{ cursor: "pointer" }}
+                      disabled={busyId === r.id}
+                      onClick={() => toggleVisible(r)}
+                      title="点击切换前台可见性"
+                    >
+                      {r.visible ? "显示中" : "已隐藏"}
+                    </button>
+                  )}
                 </td>
                 <td>
                   <div className="adm-td-actions">
-                    <Link
-                      className="adm-btn adm-btn-sm"
-                      href={`/admin/works/${r.id}`}
-                    >
-                      编辑
-                    </Link>
-                    <button
-                      className="adm-btn adm-btn-sm adm-btn-danger"
-                      disabled={busyId === r.id}
-                      onClick={() => remove(r)}
-                    >
-                      删除
-                    </button>
+                    {deleted ? (
+                      <>
+                        <button
+                          className="adm-btn adm-btn-sm adm-btn-primary"
+                          disabled={busyId === r.id}
+                          onClick={() => restore(r)}
+                        >
+                          恢复
+                        </button>
+                        <button
+                          className="adm-btn adm-btn-sm adm-btn-danger"
+                          disabled={busyId === r.id}
+                          onClick={() => hardRemove(r)}
+                        >
+                          彻底删除
+                        </button>
+                      </>
+                    ) : (
+                      <>
+                        <Link
+                          className="adm-btn adm-btn-sm"
+                          href={`/admin/works/${r.id}`}
+                        >
+                          编辑
+                        </Link>
+                        <button
+                          className="adm-btn adm-btn-sm adm-btn-danger"
+                          disabled={busyId === r.id}
+                          onClick={() => remove(r)}
+                        >
+                          删除
+                        </button>
+                      </>
+                    )}
                   </div>
                 </td>
               </tr>

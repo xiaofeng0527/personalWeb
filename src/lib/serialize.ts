@@ -30,6 +30,17 @@ export function parseWorkCase(json?: string | null): WorkCase | null {
   }
 }
 
+// 作品图集 URL 数组（后台填地址或上传文件）
+export function parseWorkGallery(json?: string | null): string[] {
+  if (!json) return [];
+  try {
+    const arr = JSON.parse(json);
+    return Array.isArray(arr) ? arr.filter((x) => typeof x === "string") : [];
+  } catch {
+    return [];
+  }
+}
+
 export interface ExperienceItem {
   date: string;
   role: string;
@@ -100,6 +111,8 @@ export function toWorkDTO(w: Work) {
     ...w,
     tech: parseTech(w.tech),
     case: parseWorkCase(w.caseJson),
+    gallery: parseWorkGallery(w.galleryJson),
+    galleryInterval: w.galleryInterval ?? 4,
   };
 }
 

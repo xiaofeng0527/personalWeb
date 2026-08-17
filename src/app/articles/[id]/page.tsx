@@ -23,8 +23,26 @@ export async function generateMetadata({
     where: { id: params.id },
     select: { title: true, summary: true },
   });
-  if (!a) return { title: "动态 · 陈思远" };
-  return { title: `${a.title} · 陈思远`, description: a.summary };
+  if (!a) return { title: "动态" };
+  return {
+    title: a.title,
+    description: a.summary,
+    alternates: { canonical: `/articles/${params.id}` },
+    openGraph: {
+      type: "article",
+      locale: "zh_CN",
+      url: `/articles/${params.id}`,
+      title: a.title,
+      description: a.summary,
+      images: ["/logo.jpg"],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: a.title,
+      description: a.summary,
+      images: ["/logo.jpg"],
+    },
+  };
 }
 
 export default async function ArticleDetailPage({

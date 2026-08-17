@@ -1,4 +1,4 @@
-import { revalidatePath } from "next/cache";
+import { revalidatePath, revalidateTag } from "next/cache";
 import { prisma } from "@/lib/db";
 import {
   ok,
@@ -78,6 +78,8 @@ export async function POST(req: Request) {
         sortOrder: num(body.sortOrder, 0),
         visible: bool(body.visible, true),
         caseJson: toJson(body.case ?? body.caseJson),
+        galleryJson: toJson(strArray(body.gallery)),
+        galleryInterval: num(body.galleryInterval, 4),
       },
     });
 
@@ -89,6 +91,8 @@ export async function POST(req: Request) {
     });
 
     revalidatePath("/");
+    revalidatePath(`/works/${slug}`);
+    revalidateTag("works");
     return ok(toWorkDTO(created), "创建成功");
   } catch (e) {
     console.error("[admin/works][POST]", e);

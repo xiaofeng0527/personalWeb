@@ -10,6 +10,7 @@ const NAV = [
   { href: "/admin/skills", label: "技能" },
   { href: "/admin/articles", label: "动态" },
   { href: "/admin/profile", label: "个人资料" },
+  { href: "/admin/settings", label: "账号安全" },
   { href: "/admin/reviews", label: "评价" },
   { href: "/admin/comments", label: "评论" },
   { href: "/admin/messages", label: "联系消息" },
